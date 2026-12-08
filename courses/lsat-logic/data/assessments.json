@@ -1,0 +1,962 @@
+[
+  {
+    "id": "assessment-1",
+    "chapter": "ch1",
+    "stem": "A forester says: “These samples come from the same plot. Their measurements share a calibration error. Therefore combining them will not correct for that error.” Which is the conclusion?",
+    "choices": [
+      "Combining the measurements will not correct the shared error.",
+      "The samples come from the same plot.",
+      "The measurements share a calibration error."
+    ],
+    "answer": 0,
+    "explanations": [
+      "It is the claim inferred from the common source and shared calibration error.",
+      "This is stated as background or evidence.",
+      "This is a premise relevant to why combining the measurements will not remove the error."
+    ]
+  },
+  {
+    "id": "assessment-2",
+    "chapter": "ch2",
+    "stem": "If a proof is valid but its conclusion is false, what must be the case?",
+    "choices": [
+      "The proof is sound.",
+      "Every premise is false.",
+      "At least one premise is false."
+    ],
+    "answer": 2,
+    "explanations": [
+      "Soundness requires both validity and all true premises, which would guarantee a true conclusion.",
+      "Validity only rules out their joint truth.",
+      "Validity rules out true premises with a false conclusion, so a false conclusion rules out the premises all being true."
+    ]
+  },
+  {
+    "id": "assessment-3",
+    "chapter": "ch3",
+    "stem": "Which sentence follows from “Every audited site filed a report” and “Site R did not file a report”?",
+    "choices": [
+      "No site filed a report.",
+      "Site R was not audited.",
+      "Site R did not file because it was not audited."
+    ],
+    "answer": 1,
+    "explanations": [
+      "Other sites may have filed.",
+      "If R were audited it would have filed a report, contrary to the second premise.",
+      "The entailment identifies audit status, not a causal explanation of nonfiling."
+    ]
+  },
+  {
+    "id": "assessment-4",
+    "chapter": "ch4",
+    "stem": "Can “all of these cases were resolved” and “none of these cases were resolved” both be true in a nonempty group of cases?",
+    "choices": [
+      "Yes, if no actual case was resolved.",
+      "No. In a nonempty group at least one case would have to be both resolved and not resolved.",
+      "Yes, if exactly half the cases were resolved."
+    ],
+    "answer": 1,
+    "explanations": [
+      "That makes the second claim true but the first false in the stipulated nonempty group.",
+      "The same actual member must satisfy both claims, which is impossible.",
+      "That makes both claims false."
+    ]
+  },
+  {
+    "id": "assessment-5",
+    "chapter": "ch5",
+    "stem": "Which expression accurately translates “A request is reviewed only if it is signed”?",
+    "choices": [
+      "Reviewed → signed.",
+      "Reviewed ↔ signed.",
+      "Signed → reviewed."
+    ],
+    "answer": 0,
+    "explanations": [
+      "“Only if” introduces a necessary condition for review.",
+      "A biconditional adds the unsupported claim that signing guarantees review.",
+      "This treats signing as sufficient, which the original statement does not establish."
+    ]
+  },
+  {
+    "id": "assessment-6",
+    "chapter": "ch6",
+    "stem": "For which truth values is the inclusive disjunction P ∨ Q false?",
+    "choices": [
+      "P false and Q false.",
+      "P true and Q true.",
+      "P false and Q true."
+    ],
+    "answer": 0,
+    "explanations": [
+      "An inclusive disjunction is true whenever at least one disjunct is true.",
+      "Inclusive disjunction permits both disjuncts.",
+      "A true second disjunct suffices."
+    ]
+  },
+  {
+    "id": "assessment-7",
+    "chapter": "ch7",
+    "stem": "A clean result requires a calibrated sensor. Which does this make calibration?",
+    "choices": [
+      "Necessary for a clean result.",
+      "Both necessary and sufficient for a clean result.",
+      "Sufficient for a clean result."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The requirement places calibration on the consequent side of the implication.",
+      "Only the necessary direction is given.",
+      "The claim does not promise a clean result whenever calibration is present."
+    ]
+  },
+  {
+    "id": "assessment-8",
+    "chapter": "ch8",
+    "stem": "Which conclusion follows by modus ponens from A → B and A?",
+    "choices": [
+      "¬B.",
+      "B → A.",
+      "B."
+    ],
+    "answer": 2,
+    "explanations": [
+      "The premises entail B, not its negation.",
+      "The rule applies the given implication rather than reversing it.",
+      "Modus ponens uses the antecedent to infer the consequent."
+    ]
+  },
+  {
+    "id": "assessment-9",
+    "chapter": "ch9",
+    "stem": "Which statement is classically equivalent to ¬(P ∧ Q)?",
+    "choices": [
+      "P ∨ Q.",
+      "¬P ∧ ¬Q.",
+      "¬P ∨ ¬Q."
+    ],
+    "answer": 2,
+    "explanations": [
+      "When both are true, this formula is true and the original formula is false.",
+      "This stronger formula requires both conjuncts to fail.",
+      "The conjunction fails if at least one conjunct fails."
+    ]
+  },
+  {
+    "id": "assessment-10",
+    "chapter": "ch10",
+    "stem": "Which statement is the contradictory of “Every station has backup power”?",
+    "choices": [
+      "No station has backup power.",
+      "At least one station has backup power.",
+      "At least one station lacks backup power."
+    ],
+    "answer": 2,
+    "explanations": [
+      "This is stronger than the contradictory; a mix of powered and unpowered stations negates the original.",
+      "It can be true at the same time as the original.",
+      "Negating the universal yields an existential counterexample."
+    ]
+  },
+  {
+    "id": "assessment-11",
+    "chapter": "ch11",
+    "stem": "“All archivists are trained” and “some volunteers are archivists.” What follows?",
+    "choices": [
+      "All trained people are volunteers.",
+      "All volunteers are trained.",
+      "Some volunteers are trained."
+    ],
+    "answer": 2,
+    "explanations": [
+      "Neither premise states this reverse inclusion.",
+      "Nothing is said about volunteers who are not archivists.",
+      "The volunteer witness belongs to the archivist class and inherits the training property."
+    ]
+  },
+  {
+    "id": "assessment-12",
+    "chapter": "ch12",
+    "stem": "Which assignment refutes the inference from R → S and S to R?",
+    "choices": [
+      "R false, S true.",
+      "R true, S true.",
+      "R false, S false."
+    ],
+    "answer": 0,
+    "explanations": [
+      "It makes both premises true and the conclusion false.",
+      "It makes the conclusion as well as the premises true.",
+      "It leaves the explicit premise S false."
+    ]
+  },
+  {
+    "id": "assessment-13",
+    "chapter": "ch13",
+    "stem": "“Every accepted package has a stamp; this package has a stamp; therefore it was accepted.” What error occurs?",
+    "choices": [
+      "Affirming the consequent.",
+      "Denying the antecedent.",
+      "Disjunctive syllogism."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The argument infers acceptance from a condition necessary for acceptance.",
+      "The argument affirms the stamp rather than denying acceptance.",
+      "There is no disjunction or elimination of a disjunct."
+    ]
+  },
+  {
+    "id": "assessment-14",
+    "chapter": "ch14",
+    "stem": "A policy critic responds to “temporarily extend library hours” by rejecting “keep libraries open every hour forever.” What is the problem?",
+    "choices": [
+      "The critic shows the original proposal is logically contradictory.",
+      "The critic attacks a stronger position than the original proposal.",
+      "The critic identifies a hidden result of the original proposal."
+    ],
+    "answer": 1,
+    "explanations": [
+      "The change in scope supplies no contradiction in the original.",
+      "The wider and permanent demand substitutes for the actual proposal.",
+      "No reasoning connects a temporary extension to permanent round-the-clock operation."
+    ]
+  },
+  {
+    "id": "assessment-15",
+    "chapter": "ch15",
+    "stem": "Which change most directly helps a sample estimate the preferences of all city residents?",
+    "choices": [
+      "Ask twice as many visitors to one council meeting.",
+      "Draw a random sample across residential addresses.",
+      "Publish the result before collecting any responses."
+    ],
+    "answer": 1,
+    "explanations": [
+      "A larger convenience sample can preserve the same selection bias.",
+      "This gives the target population a more representative opportunity for inclusion, subject to coverage and response.",
+      "Publication timing does not improve representativeness."
+    ]
+  },
+  {
+    "id": "assessment-16",
+    "chapter": "ch16",
+    "stem": "A sign-up tool was adopted first by districts with high preexisting participation. Later they also had higher turnout. What is the most immediate alternative explanation?",
+    "choices": [
+      "Later turnout caused the earlier districts to volunteer for adoption.",
+      "Preexisting participation accounts for some or all of the later difference.",
+      "The tool cannot have had any effect at all."
+    ],
+    "answer": 1,
+    "explanations": [
+      "The temporal ordering makes that specific account implausible.",
+      "It influences both early adoption and plausible later outcomes.",
+      "An alternative explanation weakens attribution but does not prove a zero effect."
+    ]
+  },
+  {
+    "id": "assessment-17",
+    "chapter": "ch17",
+    "stem": "Team A corrected 20 errors in 100 files. Team B corrected 30 in 300. Which had the higher count of corrections per file?",
+    "choices": [
+      "Team A.",
+      "Team B.",
+      "They had equal rates because both corrected many errors."
+    ],
+    "answer": 0,
+    "explanations": [
+      "20/100 is 0.20, compared with 30/300 or 0.10.",
+      "Team B has a greater raw count but a smaller count per file.",
+      "The ratios, rather than qualitative descriptions, show different rates."
+    ]
+  },
+  {
+    "id": "assessment-18",
+    "chapter": "ch18",
+    "stem": "A design was justified on the basis that both facilities would operate in salt air. Which difference matters most when transferring a corrosion safeguard?",
+    "choices": [
+      "The proposed receiving facility actually uses filtered, dry indoor air.",
+      "The signs of the two facilities use different typefaces.",
+      "The facilities are named after different people."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The difference removes the exposure that makes the analogy relevant.",
+      "Typography provides no connection to the corrosion mechanism.",
+      "The naming difference is unrelated to the rationale."
+    ]
+  },
+  {
+    "id": "assessment-19",
+    "chapter": "ch19",
+    "stem": "A stained panel could have been exposed to a leak or to a spray treatment. Which evidence best helps choose between them?",
+    "choices": [
+      "The panel was stained when examined.",
+      "The stain appears only where doors were shut during the leak, in the exact area reached by the spray nozzle.",
+      "The two processes each sometimes stain panels."
+    ],
+    "answer": 1,
+    "explanations": [
+      "This is the observation both accounts were meant to explain.",
+      "Its location is more congruent with the spray hypothesis than with the posited exposure to a leak.",
+      "General possibility does not discriminate between the rival explanations."
+    ]
+  },
+  {
+    "id": "assessment-20",
+    "chapter": "ch20",
+    "stem": "A report describes one accessible building whose entry has steps, then rejects “no building with steps can be accessible.” What method does it use?",
+    "choices": [
+      "It assigns the buildings at random to receive steps.",
+      "It concludes that every stepped building is accessible.",
+      "It offers a counterexample to a universal negative."
+    ],
+    "answer": 2,
+    "explanations": [
+      "No intervention or sample design is described.",
+      "One counterexample does not establish the reverse universal.",
+      "The case jointly satisfies the conditions the universal says cannot coexist."
+    ]
+  },
+  {
+    "id": "assessment-21",
+    "chapter": "ch21",
+    "stem": "“Every grant is documented. Some documented projects were never funded.” Which inference is licensed?",
+    "choices": [
+      "Some documented projects were never funded.",
+      "Every documented project is a grant.",
+      "No grant was documented."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The second premise explicitly supplies the witness.",
+      "This reverses the first condition.",
+      "The conditional does not license that conclusion."
+    ]
+  },
+  {
+    "id": "assessment-22",
+    "chapter": "ch22",
+    "stem": "A club began the year with 100 members and admitted 14 new members. The secretary concludes that it ended the year with more than 100. What must be assumed?",
+    "choices": [
+      "Every new member preferred a different membership type.",
+      "No member ever left.",
+      "Fewer than 14 memberships ended during the year."
+    ],
+    "answer": 2,
+    "explanations": [
+      "The type preferences are irrelevant to the numerical claim.",
+      "Some departures are compatible with a rise in the total.",
+      "With 14 additions, the end count exceeds 100 only if there were fewer than 14 losses."
+    ]
+  },
+  {
+    "id": "assessment-23",
+    "chapter": "ch23",
+    "stem": "A report says M is a public archive and concludes M must maintain an index. Which new premise would make the inference valid?",
+    "choices": [
+      "Only public archives must maintain indexes.",
+      "Every public archive must maintain an index.",
+      "Most private archives maintain indexes."
+    ],
+    "answer": 1,
+    "explanations": [
+      "This makes being public necessary for the requirement, not enough to trigger it.",
+      "M belongs to the range of the universal, so the requirement applies to it.",
+      "This says nothing sufficient about M."
+    ]
+  },
+  {
+    "id": "assessment-24",
+    "chapter": "ch24",
+    "stem": "A coach attributes a change in injury rates to a new warm-up. Which finding most strengthens the inference?",
+    "choices": [
+      "The warm-up is popular with coaches.",
+      "In a concurrent randomized comparison otherwise similar groups had fewer injuries when assigned the warm-up.",
+      "The date it was introduced was sunny."
+    ],
+    "answer": 1,
+    "explanations": [
+      "Popularity is not evidence of its effect on injury rates.",
+      "This makes selection and simultaneous seasonal changes substantially less plausible rivals.",
+      "The isolated observation does not compare injury outcomes."
+    ]
+  },
+  {
+    "id": "assessment-25",
+    "chapter": "ch25",
+    "stem": "A town reports 15 complaints this month and 10 last month and claims the rate per resident rose. What is missing?",
+    "choices": [
+      "Whether every complaint was filed on a weekday.",
+      "Whether any complaint used formal language.",
+      "The relevant population denominators, or evidence they were unchanged."
+    ],
+    "answer": 2,
+    "explanations": [
+      "Timing within the month is not the denominator of the claimed rate.",
+      "Language does not determine the rate per resident.",
+      "Different population sizes could reverse the comparison of rates."
+    ]
+  },
+  {
+    "id": "assessment-26",
+    "chapter": "ch26",
+    "stem": "Which argument most closely parallels “No blue permits are temporary; this permit is temporary; so this permit is not blue”?",
+    "choices": [
+      "No boat floats forever; this boat floats now; so it will float forever.",
+      "Some seals are broken; this seal is broken; so all seals are broken.",
+      "No baked item is raw; this item is raw; so it was not baked."
+    ],
+    "answer": 2,
+    "explanations": [
+      "Current flotation does not support indefinite flotation.",
+      "The case confirms existence, not the universal.",
+      "Both exclude one class based on membership in a disjoint class."
+    ]
+  },
+  {
+    "id": "assessment-27",
+    "chapter": "ch27",
+    "stem": "A principle says free repairs are available when a defective part is under warranty and misuse did not cause the failure. Which case meets it?",
+    "choices": [
+      "The warranty is current, and inspection shows a manufacturing defect without misuse.",
+      "The warranty expired before the defect appeared.",
+      "Misuse caused the failure, and the part is under warranty."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Both conditions are established.",
+      "The warranty condition is absent.",
+      "The warranty does not override the requirement that misuse did not cause the failure."
+    ]
+  },
+  {
+    "id": "assessment-28",
+    "chapter": "ch28",
+    "stem": "Every clinic’s average wait fell, but the average across the network rose. What could account for it?",
+    "choices": [
+      "A greater share of patients went to the clinic that still had the longest wait.",
+      "The longest-wait clinic improved, with everything else unchanged.",
+      "Patient shares at all clinics were fixed."
+    ],
+    "answer": 0,
+    "explanations": [
+      "Shifting patient weights toward a high-wait clinic can increase the total mean.",
+      "That would lower, rather than raise, the overall mean.",
+      "With unchanged weights, decreases in every component lower the mean."
+    ]
+  },
+  {
+    "id": "assessment-29",
+    "chapter": "ch29",
+    "stem": "One speaker favors releasing all completed audits, including those under appeal. Another approves release only after appeals close. Which is the point at issue?",
+    "choices": [
+      "Whether audits can ever have an appeal.",
+      "Whether all completed audits should be destroyed.",
+      "Whether completed audits should be released during an appeal."
+    ],
+    "answer": 2,
+    "explanations": [
+      "Both arguments presuppose that they can.",
+      "Neither suggests destruction.",
+      "The first speaker allows it and the second does not."
+    ]
+  },
+  {
+    "id": "assessment-30",
+    "chapter": "ch30",
+    "stem": "Which summary correctly separates a validity judgment from a judgment about the evidence?",
+    "choices": [
+      "A conclusion can validly follow from premises whose empirical support is weak.",
+      "A valid conclusion always follows from accurate premises that are strongly confirmed.",
+      "Uncertain premises automatically make every argument invalid."
+    ],
+    "answer": 0,
+    "explanations": [
+      "The truth-preserving structure and the warrant for accepting its premises are distinct.",
+      "Validity represents a relation between propositions and does not establish how well the premises are confirmed.",
+      "Even an unsound argument can be valid."
+    ]
+  },
+  {
+    "id": "assessment-31",
+    "chapter": "ch31",
+    "stem": "A columnist asserts that a study sampled only volunteers. Which claim can you safely attribute to the columnist?",
+    "answer": 0,
+    "choices": [
+      "The study sampled only volunteers.",
+      "All volunteer samples are misleading.",
+      "The result is false."
+    ],
+    "explanations": [
+      "This is the expressed content.",
+      "The sentence expresses no universal evaluation.",
+      "A sampling limitation does not by itself settle the result."
+    ]
+  },
+  {
+    "id": "assessment-32",
+    "chapter": "ch32",
+    "stem": "An inspection report reads “Only the east gauge recorded a rise; the west gauge was unplugged.” What is best supported?",
+    "answer": 1,
+    "choices": [
+      "Water rose only in the east.",
+      "Only the east gauge supplied a record of rising water.",
+      "The west experienced a larger rise."
+    ],
+    "explanations": [
+      "No observation from the disconnected gauge establishes that.",
+      "The context distinguishes the record from the distribution of water.",
+      "The missing record supplies no comparative evidence."
+    ]
+  },
+  {
+    "id": "assessment-33",
+    "chapter": "ch33",
+    "stem": "A passage argues that retaining local labels can improve accuracy even in a shared catalog. Which best captures its thesis?",
+    "answer": 2,
+    "choices": [
+      "Some catalogs use labels.",
+      "Shared catalogs are always inaccurate.",
+      "A shared catalog can preserve accuracy by keeping local terms."
+    ],
+    "explanations": [
+      "This gives a topic-level observation only.",
+      "That overstates the criticism.",
+      "This retains the mechanism and qualified scope."
+    ]
+  },
+  {
+    "id": "assessment-34",
+    "chapter": "ch34",
+    "stem": "A paragraph introduces the first surviving counterinstance to a generalization defended earlier. What is its structural function?",
+    "answer": 0,
+    "choices": [
+      "It tests the generalization by presenting an exception.",
+      "It introduces a wholly unrelated topic.",
+      "It repeats the original support."
+    ],
+    "explanations": [
+      "The exception bears on the earlier general claim.",
+      "The case relates directly to the claim.",
+      "An exception presents pressure rather than another supporting instance."
+    ]
+  },
+  {
+    "id": "assessment-35",
+    "chapter": "ch35",
+    "stem": "A writer presents a fictional trial solely to distinguish error in procedure from error in outcome. What is its purpose?",
+    "answer": 1,
+    "choices": [
+      "Estimate the frequency of procedural error.",
+      "Make an abstract distinction concrete.",
+      "Reveal the author's private distrust of courts."
+    ],
+    "explanations": [
+      "A fictional case supplies no frequency estimate.",
+      "The hypothetical is used to illustrate two categories.",
+      "The inference goes beyond public textual function."
+    ]
+  },
+  {
+    "id": "assessment-36",
+    "chapter": "ch36",
+    "stem": "“The proposal is ambitious and carefully designed, though the evidence so far warrants only a small trial.” What is the attitude?",
+    "answer": 2,
+    "choices": [
+      "Hostile rejection.",
+      "Unreserved endorsement.",
+      "Positive but provisional."
+    ],
+    "explanations": [
+      "The favorable judgments count against this.",
+      "The evidential limit qualifies approval.",
+      "This preserves appreciation and the limitation."
+    ]
+  },
+  {
+    "id": "assessment-37",
+    "chapter": "ch37",
+    "stem": "“The committee resumed publishing its minutes.” What is ordinarily presupposed?",
+    "answer": 0,
+    "choices": [
+      "Publication had occurred before and been interrupted.",
+      "The new minutes will be accurate.",
+      "The committee had intentionally hidden misconduct."
+    ],
+    "explanations": [
+      "“Resumed” presents prior activity in the background.",
+      "Quality is open.",
+      "No motivation is provided."
+    ]
+  },
+  {
+    "id": "assessment-38",
+    "chapter": "ch38",
+    "stem": "Every stamped envelope received a record number. One envelope received no number. What follows?",
+    "answer": 1,
+    "choices": [
+      "No envelope was stamped.",
+      "At least one envelope was not stamped.",
+      "Every numbered envelope was stamped."
+    ],
+    "explanations": [
+      "The missing number establishes at most something about one envelope.",
+      "The unnumbered envelope is a witness by modus tollens.",
+      "That reverses the conditional."
+    ]
+  },
+  {
+    "id": "assessment-39",
+    "chapter": "ch39",
+    "stem": "An author arguing against “all exceptions are costly” gives one costless exception. What is its function?",
+    "answer": 2,
+    "choices": [
+      "Estimate average cost.",
+      "Give a reason exceptions should be abolished.",
+      "Refute a universal claim."
+    ],
+    "explanations": [
+      "One case does not estimate an average.",
+      "It undercuts one case against exceptions.",
+      "One genuine counterexample is enough."
+    ]
+  },
+  {
+    "id": "assessment-40",
+    "chapter": "ch40",
+    "stem": "Author A supports disclosure under review. Author B supports disclosure only after review. On what do they directly disagree?",
+    "answer": 0,
+    "choices": [
+      "Whether disclosure should occur during review.",
+      "Whether disclosure is ever permitted.",
+      "Whether reviewers are competent."
+    ],
+    "explanations": [
+      "A supports what B's restriction rules out.",
+      "Both permit it in some circumstances.",
+      "Neither position supplies that judgment."
+    ]
+  },
+  {
+    "id": "assessment-41",
+    "chapter": "ch41",
+    "stem": "A precedent protects access because the records reveal a conflict. What makes a second case similar for this purpose?",
+    "answer": 1,
+    "choices": [
+      "It involves the same document format.",
+      "The new records also reveal a relevant conflict.",
+      "The events occurred on the same day."
+    ],
+    "explanations": [
+      "Format does not explain the rule.",
+      "The proposed similarity tracks the rationale.",
+      "Date is incidental without added evidence."
+    ]
+  },
+  {
+    "id": "assessment-42",
+    "chapter": "ch42",
+    "stem": "A study calls clicks a measure of understanding. A reader worries some clicks are accidental. What concern is raised?",
+    "answer": 2,
+    "choices": [
+      "A logical contradiction.",
+      "A required change in sample size.",
+      "Whether the measure captures the construct."
+    ],
+    "explanations": [
+      "Accidental clicks and click counts are consistent.",
+      "More clicks will not necessarily remove the mismatch.",
+      "Clicking can occur without understanding."
+    ]
+  },
+  {
+    "id": "assessment-43",
+    "chapter": "ch43",
+    "stem": "“Not every notice was archived” entails which claim in ordinary classical use?",
+    "answer": 0,
+    "choices": [
+      "At least one notice was not archived.",
+      "No notices were archived.",
+      "Every notice was archived twice."
+    ],
+    "explanations": [
+      "Negating the universal gives an existential counterexample.",
+      "Some may still have been archived.",
+      "This contradicts the condition stated."
+    ]
+  },
+  {
+    "id": "assessment-44",
+    "chapter": "ch44",
+    "stem": "A question asks what a critic implies. Where should review begin?",
+    "answer": 1,
+    "choices": [
+      "The opinion you would endorse yourself.",
+      "The critic's own assertions and qualifications.",
+      "An isolated word from a rival perspective."
+    ],
+    "explanations": [
+      "That changes the speaker.",
+      "These constrain the implication being attributed.",
+      "That can misattribute commitments."
+    ]
+  },
+  {
+    "id": "assessment-45",
+    "chapter": "ch45",
+    "stem": "Which plan satisfies the writing task's argumentative demand?",
+    "answer": 2,
+    "choices": [
+      "Summarize every perspective and stop.",
+      "Retell the scenario from a character's point of view.",
+      "Advance a position and engage a serious perspective from the material."
+    ],
+    "explanations": [
+      "This leaves the writer's own position undefended.",
+      "Narration does not address the argumentative burden.",
+      "The plan combines defense and engagement."
+    ]
+  },
+  {
+    "id": "assessment-46",
+    "chapter": "ch46",
+    "stem": "Which thesis can be tested against a case most directly?",
+    "answer": 0,
+    "choices": [
+      "Release redacted reports after appeal, except when residual identification cannot be prevented.",
+      "Transparency is good.",
+      "Decide when appropriate."
+    ],
+    "explanations": [
+      "It specifies a choice, condition and exception.",
+      "The value is broad and leaves the policy open.",
+      "This supplies no usable criterion."
+    ]
+  },
+  {
+    "id": "assessment-47",
+    "chapter": "ch47",
+    "stem": "“The archive should offer evening hours because many workers cannot visit by day.” What bridge makes the support explicit?",
+    "answer": 1,
+    "choices": [
+      "All evening workers use archives.",
+      "If qualified users cannot reach an essential archive during daytime, usable alternative hours are a reason to extend service.",
+      "Most archives are expensive."
+    ],
+    "explanations": [
+      "The proposed policy need not serve every worker.",
+      "The principle links the access fact to the recommendation.",
+      "Expense creates another consideration without making the stated inference work."
+    ]
+  },
+  {
+    "id": "assessment-48",
+    "chapter": "ch48",
+    "stem": "Two authors endorse open data but differ about reidentification risk. Which contrast should an essay foreground?",
+    "answer": 2,
+    "choices": [
+      "One opposes all transparency.",
+      "They disagree about all public policy.",
+      "They share a value and differ on an empirical risk that can change the policy."
+    ],
+    "explanations": [
+      "Both favor a form of openness.",
+      "The stated disagreement is narrow.",
+      "This preserves the stated basis of disagreement."
+    ]
+  },
+  {
+    "id": "assessment-49",
+    "chapter": "ch49",
+    "stem": "Which response engages an objection that publication could identify a complainant from location and time?",
+    "answer": 0,
+    "choices": [
+      "Suppress bins below a specified observation count and explain what oversight remains possible.",
+      "Mention that open government sounds attractive.",
+      "Restate the publication plan without changes."
+    ],
+    "explanations": [
+      "The response addresses the actual identification mechanism and its cost.",
+      "It does not confront the stated risk.",
+      "Repetition leaves the mechanism unanswered."
+    ]
+  },
+  {
+    "id": "assessment-50",
+    "chapter": "ch50",
+    "stem": "A draft moves from “some grants should be reviewed” to “all grants should be canceled.” What revision comes first?",
+    "answer": 1,
+    "choices": [
+      "Replace a transition word.",
+      "Repair the unsupported change in conclusion or add evidence and a bridge.",
+      "Add another restatement of the opening."
+    ],
+    "explanations": [
+      "The inferential gap remains.",
+      "This addresses the change in scope and proposed action.",
+      "That gives no new warrant."
+    ]
+  },
+  {
+    "id": "assessment-51",
+    "chapter": "ch51",
+    "stem": "After reading a strong model, which action best tests your own writing?",
+    "answer": 2,
+    "choices": [
+      "Memorize the opening sentence.",
+      "Adopt its conclusion unchanged for unrelated prompts.",
+      "Defend a distinct thesis and check whether the same criteria of coherence and objection handling are met."
+    ],
+    "explanations": [
+      "Recall does not test independent reasoning.",
+      "The original rationale might be inapplicable.",
+      "This tests transfer to a new argument."
+    ]
+  },
+  {
+    "id": "assessment-52",
+    "chapter": "ch52",
+    "stem": "“Which statement, if true, most weakens the argument?” requests which operation?",
+    "answer": 0,
+    "choices": [
+      "Assess support after the hypothetical addition.",
+      "Choose any entailed statement.",
+      "Identify which claim is the principal conclusion."
+    ],
+    "explanations": [
+      "The added fact changes the evidential comparison.",
+      "An entailed statement may add no new pressure.",
+      "That helps analysis but is not the requested answer."
+    ]
+  },
+  {
+    "id": "assessment-53",
+    "chapter": "ch53",
+    "stem": "An answer repeats a passage's terms while replacing “may” with “always does.” What is the main trap?",
+    "answer": 1,
+    "choices": [
+      "Wrong speaker.",
+      "Stronger modal and quantitative commitment.",
+      "Irrelevant date."
+    ],
+    "explanations": [
+      "No change of speaker is described.",
+      "The answer converts possibility into universal actuality.",
+      "Dates do not explain this distortion."
+    ]
+  },
+  {
+    "id": "assessment-54",
+    "chapter": "ch54",
+    "stem": "If P implies Q and Q is observed, how can you eliminate a must-be-true answer asserting P?",
+    "answer": 2,
+    "choices": [
+      "Show Q is false.",
+      "Argue P would be likely in ordinary settings.",
+      "Exhibit P false and Q true, preserving both premises."
+    ],
+    "explanations": [
+      "This violates the observed premise.",
+      "Likelihood does not refute entailment.",
+      "That valuation is a countermodel."
+    ]
+  },
+  {
+    "id": "assessment-55",
+    "chapter": "ch55",
+    "stem": "For a mixed practice item asking for sufficient assumption, what should you test?",
+    "answer": 0,
+    "choices": [
+      "Whether adding the option makes the conclusion follow.",
+      "Whether the option is politically reasonable.",
+      "Whether the option merely resembles the conclusion."
+    ],
+    "explanations": [
+      "This captures sufficiency relative to the stated premises.",
+      "Topical plausibility is insufficient.",
+      "Resemblance alone does not validate the inference."
+    ]
+  },
+  {
+    "id": "assessment-56",
+    "chapter": "ch56",
+    "stem": "In a paired set one author questions measurement precision and the other questions whether the target is socially important. What relation is supported?",
+    "answer": 1,
+    "choices": [
+      "They offer identical criticisms.",
+      "They question different aspects of the inquiry.",
+      "They must endorse contradictory policy prescriptions."
+    ],
+    "explanations": [
+      "The grounds target different issues.",
+      "Measurement accuracy and relevance are distinct concerns.",
+      "No such prescription follows."
+    ]
+  },
+  {
+    "id": "assessment-57",
+    "chapter": "ch57",
+    "stem": "Which review record most directly supports transfer?",
+    "answer": 2,
+    "choices": [
+      "“I was wrong again.”",
+      "“The correct answer was D.”",
+      "“I confused conditional direction. On a new item I will label what is required before drawing arrows.”"
+    ],
+    "explanations": [
+      "It gives no mechanism.",
+      "A letter does not express the reasoning.",
+      "It records a specific error and a procedure."
+    ]
+  },
+  {
+    "id": "assessment-58",
+    "chapter": "ch58",
+    "stem": "A learner runs out of time despite accurate untimed work. What is an informative next trial?",
+    "answer": 0,
+    "choices": [
+      "Try comparable unfamiliar sets while modifying one pacing choice.",
+      "Infer that untimed concept mastery is impossible.",
+      "Repeat only familiar items and count the result as fresh evidence."
+    ],
+    "explanations": [
+      "This isolates the procedure better than immediate full timing.",
+      "The observed performance suggests a distinction.",
+      "Recall confounds the trial."
+    ]
+  },
+  {
+    "id": "assessment-59",
+    "chapter": "ch59",
+    "stem": "An unofficial exam has 77 counted items and 60 correct. Which report is warranted?",
+    "answer": 1,
+    "choices": [
+      "A specific official 120–180 score.",
+      "A raw result of 60 of 77 counted items.",
+      "A national percentile."
+    ],
+    "explanations": [
+      "No authorized scale is established.",
+      "The stated count is directly available.",
+      "No relevant calibration sample is supplied."
+    ]
+  },
+  {
+    "id": "assessment-60",
+    "chapter": "ch60",
+    "stem": "Which is stronger evidence of test readiness?",
+    "answer": 2,
+    "choices": [
+      "One result obtained on a remembered form.",
+      "A high score on a short familiar drill.",
+      "Several fresh official results near the target under realistic conditions."
+    ],
+    "explanations": [
+      "Recall can materially affect performance.",
+      "The scope and independence are limited.",
+      "Repeated unfamiliar measures give better evidence of typical performance."
+    ]
+  }
+]
