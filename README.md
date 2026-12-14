@@ -20,6 +20,9 @@ https://noumena000.github.io
 
 ## Featured Work
 
+- **Open Institute of Philosophy (flagship)** — Independent educational initiative in private development, combining academic curriculum, open textbooks, learning technology and institutional feasibility research. [Public case study](https://noumena000.github.io/projects/open-institute-of-philosophy.html). Not authorized or accredited; no enrollment or degrees.
+- **Philosophy Mastery** — Public open textbook library and companion academic publishing project.
+
 - **Critical Thinking in the Age of AI** — Book on reasoning, questioning, and human judgment in a world of intelligent machines.
 - **Critical Thinking: Unleashing the Power of Reason** — Book on intellectual virtues, logic, Socratic inquiry, and reflective thought.
 - **Logos AI** — Privacy-conscious AI chatbot and workspace for reasoning, productivity, and knowledge management.

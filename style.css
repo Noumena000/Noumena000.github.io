@@ -1552,3 +1552,23 @@ li + li { margin-top: 0.4rem; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Flagship academic project: public editorial showcase, not a screenshot. */
+.oip-hero-art{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;background:#173d30;color:#f4e7c9;border-color:#b89a58;gap:.45rem;}
+.oip-hero-art strong{font-family:var(--display-font);font-size:clamp(1.7rem,3.8vw,3rem);line-height:1.08;overflow-wrap:anywhere;}
+.oip-seal{font-family:Georgia,serif;font-size:3.5rem;line-height:1;border:1px solid #d5bd85;border-radius:50%;width:4.7rem;height:4.7rem;display:grid;place-items:center;}
+.oip-art-kicker,.oip-art-note{font-size:.72rem;letter-spacing:.08em;font-weight:700;}
+.oip-hero-art small{color:#f4e7c9;}
+.oip-feature{scroll-margin-top:6rem;}
+.oip-feature-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1rem;}
+.oip-feature-main,.oip-feature-companion{min-width:0;padding:clamp(1rem,3vw,2rem);}
+.oip-feature-main{border-color:#b89a58;background:linear-gradient(145deg,#173d30,#102b25);color:#f4e7c9;}
+.oip-feature-main p,.oip-feature-main h3{color:#f4e7c9;}
+.oip-feature-main .status{color:#f4e7c9;}
+.oip-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:1.25rem 0 .6rem;}
+.oip-metrics div{display:flex;flex-direction:column;gap:.25rem;padding:.7rem;border:1px solid #b89a58;border-radius:6px;overflow-wrap:anywhere;}
+.oip-metrics strong{font-size:2rem;color:#f4e7c9;line-height:1.1;}
+.oip-metrics span,.oip-metric-note,.oip-disclosure{font-size:.85rem;line-height:1.6;}
+.oip-disclosure{margin-top:1rem;}
+@media(max-width:760px){.oip-feature-grid{grid-template-columns:1fr;}.oip-hero-art{min-height:220px;}.oip-seal{width:3.6rem;height:3.6rem;font-size:2.6rem;}}
+@media(max-width:380px){.oip-metrics{grid-template-columns:1fr;}.oip-hero-art{padding:.75rem;}}
