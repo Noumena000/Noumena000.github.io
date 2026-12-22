@@ -3,11 +3,14 @@ on:
   push:
     branches: ['phase-ii/portfolio-redesign']
   workflow_dispatch:
+concurrency:
+  group: portfolio-preview-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +23,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: |
           python -m http.server 8765 > /tmp/portfolio-server.log 2>&1 &
+          for attempt in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           python tests/portfolio_browser.py
       - uses: actions/upload-artifact@v4
         if: always()
