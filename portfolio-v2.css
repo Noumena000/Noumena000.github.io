@@ -150,3 +150,18 @@
  .portfolio-v2 .resume-shell {width:100%;max-width:none}
  .portfolio-v2 .resume-shell section {break-inside:avoid}
 }
+
+/* Shared public case-study layout; interactive critical-listening demo retains its own theme. */
+.case-study .project-hero {padding:clamp(2.5rem,5vw,4.5rem) 0 2.5rem;min-width:0}
+.case-study h1 {font-size:clamp(2.7rem,5vw,4.8rem);line-height:1.03}
+.case-study .project-meta-card,.case-study .card,.case-study .project-placeholder,.case-study .screenshot-gallery figure {background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-soft);border-radius:10px}
+.case-study .project-meta-card,.case-study .project-section-card {min-width:0}
+.case-study .project-icon-preview {background:#e2e8e3}
+.case-study .project-icon-preview span {background:#f7f5f0;color:#24554f;border:1px solid #8da39c}
+.case-study .screenshot-gallery figcaption {background:var(--panel);color:var(--muted)}
+.case-study .lightbox-dialog {background:#fffdf8;overflow:auto}
+.case-study .lightbox-close {background:#17283d;color:white}
+.case-study .project-callout {background:#e8eee8;border-left-color:#376a65}
+.case-study .project-hero-visual img,.case-study .project-gallery img {box-shadow:var(--shadow-soft)}
+.case-study .button.secondary,.case-study .button.tertiary {border-color:#76838c}
+@media(max-width:900px){.case-study .project-hero,.case-study .project-layout {grid-template-columns:minmax(0,1fr)}}
