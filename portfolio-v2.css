@@ -70,7 +70,7 @@
 .portfolio-v2 #top :is(.card,.book-card,.showcase-card):hover {transform:none}
 .portfolio-v2 .status,.portfolio-v2 .card-link-text {color:#24554f;font-weight:700}
 .portfolio-v2 .card-link-text {text-decoration:underline}
-.portfolio-v2 #top .oip-feature-main {background:#173d30;color:#f4e7c9;border-color:#173d30}
+.portfolio-v2 #top .card.oip-feature-main {background:#173d30;color:#f4e7c9;border-color:#173d30}
 .portfolio-v2 .oip-feature-main .button {color:#f4e7c9;border-color:#d5bd85}
 .portfolio-v2 .oip-feature-main .button.primary {background:#f4e7c9;color:#173d30}
 .portfolio-v2 .oip-feature-main .button:hover {background:#e2d1b0;color:#173d30}
