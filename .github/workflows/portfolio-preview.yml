@@ -1,0 +1,29 @@
+name: Portfolio preview checks
+on:
+  push:
+    branches: ['phase-ii/portfolio-redesign']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/portfolio_static.py
+      - run: node --check script.js
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 > /tmp/portfolio-server.log 2>&1 &
+          python tests/portfolio_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-preview
+          path: qa-screenshots/
+          if-no-files-found: warn
