@@ -27,6 +27,8 @@ jobs:
           for attempt in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           python tests/portfolio_browser.py
           python tests/portfolio_accessibility.py
+          python tests/portfolio_performance.py
+          python tests/portfolio_external_links.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
