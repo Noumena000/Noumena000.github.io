@@ -2,7 +2,6 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
-import collections
 
 ROOT = Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
@@ -19,7 +18,7 @@ class Page(HTMLParser):
             if prop in a: self.links.append(a[prop])
         if tag == "img": self.images.append(a)
 
-for filename in ("index.html", "resume.html"):
+for filename in ("index.html", "resume.html", *[str(p.relative_to(ROOT)) for p in sorted((ROOT / "projects").glob("*.html"))]):
     path = ROOT / filename
     page = Page(path)
     assert len(page.ids) == len(set(page.ids)), f"{filename}: duplicate IDs"
@@ -27,7 +26,7 @@ for filename in ("index.html", "resume.html"):
         assert "alt" in image, f"{filename}: missing alt: {image}"
     for link in page.links:
         url = urlsplit(link)
-        if url.scheme or url.netloc: continue
+        if not link or url.scheme or url.netloc: continue
         target = (path.parent / unquote(url.path)).resolve() if url.path else path
         if target.is_dir(): target /= "index.html"
         assert target.is_file(), f"{filename}: missing {link}"
