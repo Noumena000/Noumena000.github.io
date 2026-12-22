@@ -19,12 +19,14 @@ jobs:
           python-version: '3.12'
       - run: python tests/portfolio_static.py
       - run: node --check script.js
+      - run: npm install --no-save --ignore-scripts axe-core@4.10.3
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: |
           python -m http.server 8765 > /tmp/portfolio-server.log 2>&1 &
           for attempt in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           python tests/portfolio_browser.py
+          python tests/portfolio_accessibility.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
