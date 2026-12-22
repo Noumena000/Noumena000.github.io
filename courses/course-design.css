@@ -1,0 +1,28 @@
+/* Shared presentation for the course directory and portfolio course overviews. */
+.portfolio-v2.course-overview main {max-width:1000px;margin-inline:auto}
+.portfolio-v2.course-overview .section {padding-top:clamp(2.5rem,6vw,5rem)}
+.portfolio-v2.course-overview h1,.portfolio-v2.course-directory h1 {
+ font-size:clamp(2.5rem,5vw,4.4rem);line-height:1.04;max-width:19ch;
+ margin:.7rem 0 1.25rem;
+}
+.portfolio-v2.course-overview .section-lead {max-width:75ch;font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.75;color:var(--muted)}
+.portfolio-v2.course-overview .hero-actions {margin:1.8rem 0 2.8rem}
+.portfolio-v2.course-overview .project-section-card {
+ background:var(--panel);border:1px solid var(--border);box-shadow:var(--shadow-soft);
+ border-radius:12px;padding:clamp(1.4rem,4vw,2.5rem);max-width:900px;
+}
+.portfolio-v2.course-overview .project-section-card h2 {font-size:clamp(1.8rem,3vw,2.4rem)}
+.portfolio-v2.course-overview .course-outline {padding-left:1.6rem;margin:1.4rem 0 0}
+.portfolio-v2.course-overview .course-outline li {padding:.85rem .35rem;border-top:1px solid var(--line);line-height:1.5}
+.portfolio-v2.course-overview .course-outline li::marker {color:var(--accent-strong);font-weight:700}
+.portfolio-v2.course-overview .course-outline strong {font-weight:600}
+.portfolio-v2.course-overview .status {color:var(--accent-strong)}
+.portfolio-v2.course-directory #top .showcase-card {background:var(--panel)}
+.portfolio-v2.course-directory #top .project-icon-preview {background:#e1e8e2}
+.portfolio-v2.course-directory .section-lead {max-width:75ch}
+.portfolio-v2.course-overview .back-link,.portfolio-v2.course-directory .back-link {color:var(--accent-strong)}
+@media(max-width:520px){
+ .portfolio-v2.course-overview main,.portfolio-v2.course-directory main {width:calc(100% - 2rem)}
+ .portfolio-v2.course-overview .hero-actions {display:flex;flex-wrap:wrap}
+ .portfolio-v2.course-overview .hero-actions .button {width:100%;text-align:center}
+}
