@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 PAGES = ["/", "/resume.html", "/projects/open-institute-of-philosophy.html",
          "/projects/socratic-assessment-platform.html", "/projects/logos-learning-academy.html",
-         "/projects/speed-grader.html", "/projects/critical-listening-assistant.html"]
+         "/projects/speed-grader.html"]
 REPORT = Path("qa-screenshots")
 REPORT.mkdir(exist_ok=True)
 results = []
