@@ -8,6 +8,17 @@ navToggle?.addEventListener("click", () => {
   navToggle.setAttribute("aria-expanded", nav?.classList.contains("open") ? "true" : "false");
 });
 
+if (navToggle && nav) {
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      nav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+      navToggle.focus();
+    }
+  });
+}
+document.getElementById("print-resume")?.addEventListener("click", () => window.print());
+
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
@@ -24,12 +35,12 @@ const sections = Array.from(document.querySelectorAll("main section[id]"));
 
 const setActiveNavLink = () => {
   const marker = window.scrollY + 140;
-  let activeSection = sections[0]?.id;
+  let activeSection = "top";
   sections.forEach((section) => {
     if (section.offsetTop <= marker) activeSection = section.id;
   });
   navLinks.forEach((link) => {
-    const isActive = link.getAttribute("href") === `#${activeSection}`;
+    const isActive = link.getAttribute("href") === `#${activeSection}` || (link.getAttribute("href") === "#selected-work" && ["open-institute","current-work","open-education","projects","education","engineering"].includes(activeSection));
     if (isActive) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   });
@@ -86,6 +97,16 @@ if (lightbox && lightboxImage && lightboxCaption && lightboxTriggers.length) {
     if (event.target.closest("[data-lightbox-close='true']")) closeLightbox();
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+    if (lightbox.hidden) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "Tab") {
+      const focusable = [...lightbox.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex="0"]')].filter(el => el.getClientRects().length);
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (!first) return;
+      if (!lightbox.contains(document.activeElement) || (event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
   });
 }
