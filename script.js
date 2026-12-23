@@ -40,7 +40,7 @@ const setActiveNavLink = () => {
     if (section.offsetTop <= marker) activeSection = section.id;
   });
   navLinks.forEach((link) => {
-    const isActive = link.getAttribute("href") === `#${activeSection}` || (link.getAttribute("href") === "#selected-work" && ["open-institute","current-work","open-education","projects","education","engineering"].includes(activeSection));
+    const isActive = link.getAttribute("href") === `#${activeSection}` || (link.getAttribute("href") === "#projects" && ["open-education"].includes(activeSection));
     if (isActive) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
   });

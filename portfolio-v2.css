@@ -165,3 +165,11 @@
 .case-study .project-hero-visual img,.case-study .project-gallery img {box-shadow:var(--shadow-soft)}
 .case-study .button.secondary,.case-study .button.tertiary {border-color:#76838c}
 @media(max-width:900px){.case-study .project-hero,.case-study .project-layout {grid-template-columns:minmax(0,1fr)}}
+
+/* The page target takes focus for skip links; no ring around the whole page. */
+.portfolio-v2 main:focus-visible {outline:none}
+.portfolio-v2 #projects>h3 {margin:2.5rem 0 1rem}
+.portfolio-v2 #publications h3 {margin-top:1.6rem}
+.portfolio-v2 .showcase-card .button {margin-top:.8rem}
+.portfolio-v2 #projects .research-theme-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.portfolio-v2 #projects .flagship-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
