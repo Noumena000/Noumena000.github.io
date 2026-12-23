@@ -111,6 +111,7 @@
 .portfolio-v2 .resume-shell section {padding:1.2rem 0;border-top:1px solid var(--line)}
 .portfolio-v2 .resume-shell h2 {font-size:1.65rem}
 .portfolio-v2 .resume-shell ul {margin:0}
+.portfolio-v2 .resume-shell ul + h3 {margin-top:1.4rem}
 @media(max-width:1000px){
  .portfolio-v2 .selected-grid,.portfolio-v2 .flagship-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
  .portfolio-v2 .site-header {padding-inline:1.5rem}
@@ -148,7 +149,11 @@
  .portfolio-v2 {background:white;color:#000;font-size:11pt}
  .portfolio-v2 .site-header,.portfolio-v2 .skip-link,.portfolio-v2 .print-actions,.portfolio-v2 .site-footer {display:none}
  .portfolio-v2 .resume-shell {width:100%;max-width:none}
- .portfolio-v2 .resume-shell section {break-inside:avoid}
+ .portfolio-v2 .resume-shell .section {padding:0 0 .5rem;border:0}
+ .portfolio-v2 .resume-shell h1 {font-size:26pt}
+ .portfolio-v2 .resume-shell h2,.portfolio-v2 .resume-shell h3 {break-after:avoid}
+ .portfolio-v2 .resume-shell h3 + p {break-after:avoid}
+ .portfolio-v2 .resume-shell li {break-inside:avoid}
 }
 
 /* Shared public case-study layout; interactive critical-listening demo retains its own theme. */
