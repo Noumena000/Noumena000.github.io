@@ -2,8 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-courses = ["responsible-ai", "instructional-design-foundations", "engaging-elearning",
-           "accessible-elearning", "ai-instructional-design", "ai-governance", "workplace-ethics"]
+courses = ["ai-trust", "conflicts-of-interest", "responsible-ai"]
 out = Path("course-preview")
 out.mkdir(exist_ok=True)
 with sync_playwright() as p:

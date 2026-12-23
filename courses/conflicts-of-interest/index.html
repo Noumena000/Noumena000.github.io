@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conflicts of Interest: Judging the Hard Cases</title>
+<meta name="description" content="A short applied ethics course on judging conflicts of interest in selection and hiring decisions.">
+<style>
+:root{--paper:#f7f4ee;--card:#fff;--ink:#1d2430;--soft:#5b6472;--line:#ddd6c9;--accent:#8a3b12;--tint:#f3e7dc;--good:#1f6b3a;--goodbg:#e6f2e9;--bad:#99261c;--badbg:#fbeae7;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#15181d;--card:#1d2229;--ink:#e9e6df;--soft:#a9b0bb;--line:#343b45;--accent:#f0a377;--tint:#2d231d;--good:#8fd3a5;--goodbg:#1b2d22;--bad:#f2a29a;--badbg:#32201e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans)}
+a{color:var(--accent)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:9}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+nav{border-right:1px solid var(--line);padding:28px 20px;position:sticky;top:0;height:100vh;overflow:auto}
+nav .brand{font:600 1.05rem/1.35 var(--serif);text-decoration:none;color:var(--ink);display:block;margin-bottom:18px}
+nav ol{list-style:none;margin:0;padding:0;counter-reset:l}
+nav li a{counter-increment:l;display:flex;gap:10px;padding:9px 10px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:.9rem;line-height:1.4}
+nav li a::before{content:counter(l);color:var(--soft);min-width:1em}
+nav li a.done::before{content:"✓";color:var(--good)}
+nav li a[aria-current]{background:var(--tint);font-weight:600}
+#menu{display:none}
+main{padding:48px 6vw 80px}
+.col{max-width:700px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.22;font-weight:600}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:.2em 0 .6em}
+h2{font-size:1.4rem;margin:2.2em 0 .5em}
+.kicker{color:var(--accent);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}td ul{padding-left:18px;margin:0}
+blockquote{margin:2em 0;padding:4px 0 4px 20px;border-left:4px solid var(--accent);font:italic 1.2rem/1.55 var(--serif)}
+button,select,input[type=text]{font:inherit;color:inherit}
+.btn{background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block;font-size:.95rem}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+#main:focus{outline:none}
+:focus-visible:not(#main){outline:3px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:1.2em 0}
+.card{min-height:170px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;cursor:pointer;text-align:center;line-height:1.5}
+.card .f{font:600 1.15rem var(--serif)}.card .b{font-size:.92rem}.card small{display:block;color:var(--soft);margin-top:10px;font-size:.75rem}
+.card[aria-pressed=true]{background:var(--tint)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:0 18px}
+summary{cursor:pointer;padding:14px 0;font-weight:600}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.2em}
+[role=tab]{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:.9rem}
+[role=tab][aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+[role=tabpanel]{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 20px;margin-top:10px}
+.steps{list-style:none;padding:0;border-left:2px solid var(--line);margin-left:8px}
+.steps li{padding:0 0 6px 24px;position:relative}
+.steps li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.steps strong{display:block}.steps p{margin:.2em 0 .8em}
+fieldset,.sort{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:1.6em 0;min-width:0}
+legend{float:left;width:100%;font:600 1.1rem/1.45 var(--serif);margin-bottom:12px;padding:0}legend+*{clear:both}
+label.opt{display:flex;gap:12px;border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin:8px 0;cursor:pointer}
+label.opt input{margin-top:6px}
+.fb{border-radius:8px;padding:12px 16px;margin:12px 0}.fb.y{background:var(--goodbg)}.fb.n{background:var(--badbg)}
+.fb b.y{color:var(--good)}.fb b.n{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.row span:first-child{flex:1 1 260px}
+.row select{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px;max-width:100%}
+.mark{width:100%;font-size:.85rem;font-weight:600}
+input[type=text]{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 12px;width:100%}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.score{font:600 1.3rem var(--serif);padding:18px 20px;border-radius:10px}
+footer{color:var(--soft);font-size:.82rem;margin-top:48px}
+@media(max-width:820px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 18px}
+nav .brand{margin:0 0 10px}#menu{display:inline-block}nav ol{display:none;margin-top:10px}nav.open ol{display:block}main{padding:28px 20px 60px}}
+.choice{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:8px 0;cursor:pointer}.choice:hover{background:var(--tint)}
+.scene{font-size:1.05rem}.why{font-weight:400;color:var(--soft)}textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;margin-top:10px}.hint{font-size:.82rem;color:var(--soft);margin:.3em 0 .8em}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
+<div class="wrap">
+<nav aria-label="Course lessons"><a class="brand" href="#home">Conflicts of Interest</a>
+<a href="../../index.html#instructional-design" style="display:block;font-size:.85rem;margin-bottom:14px">← Back to portfolio</a>
+<button id="menu" class="btn ghost" aria-expanded="false">Lessons</button><ol id="toc"></ol></nav>
+<main id="main" tabindex="-1"><div class="col" id="view"></div></main>
+</div>
+<noscript><p style="padding:20px">This course needs JavaScript to run.</p></noscript>
+<script>
+const D={"key": "coi-done", "short": "Conflicts of Interest", "title": "Conflicts of Interest: Judging the Hard Cases", "kicker": "Applied ethics at work · Self-paced", "note": "Drafted with AI assistance (Claude). The organization and people are invented. This is ethics training, not legal advice; follow your employer's policy and the law where you work.", "intro": "<p>Most people facing a conflict of interest do not think of themselves as doing anything wrong. That is what makes these cases hard. This course is for staff who help choose vendors, hire people or award contracts.<\/p><p>By the end you will be able to:<\/p><ul><li>identify whether a situation involves an actual, potential or apparent conflict;<\/li><li>choose a response that fits, such as disclosure, restriction or stepping aside;<\/li><li>justify that response by reasons others could examine.<\/li><\/ul>", "lessons": [{"title": "What makes something a conflict", "blocks": [{"t": "text", "h": "A structure, not an accusation", "b": "<p>You have a conflict of interest when you are trusted to judge on behalf of others and some other interest of yours could pull that judgment. You can be in one while behaving perfectly well. The problem is that others can no longer take your judgment at face value, and you may not be able to tell whether it has been affected.<\/p>"}, {"t": "text", "h": "Three kinds", "b": "<ul><li><strong>Actual:<\/strong> a competing interest bears on a decision you are making now.<\/li><li><strong>Potential:<\/strong> you have an interest that could bear on a decision you may have to make later.<\/li><li><strong>Apparent:<\/strong> a reasonable observer with the facts could think your judgment is compromised, even if it is not.<\/li><\/ul>"}, {"t": "text", "h": "Why good intentions are not enough", "b": "<p>Interests can shape what we notice, which evidence seems strong and whom we give the benefit of the doubt, without any decision to cheat. \"I know I can be objective\" is therefore weak reassurance, including when it is sincere.<\/p>"}, {"t": "sort", "piles": ["Actual", "Potential", "Apparent", "No conflict"], "items": [{"t": "You are scoring bids, and one bidder is your sister's company.", "p": 0, "why": "A family interest bears on a decision you are making now."}, {"t": "Your partner starts work at a supplier your team may review next year.", "p": 1, "why": "No decision yet, but one may come."}, {"t": "You are choosing a caterer. A bidder shares your surname, though you are not related and have never met.", "p": 2, "why": "There is no competing interest, but an observer could reasonably wonder until it is explained."}, {"t": "You prefer the vendor with the best score on the published criteria.", "p": 3, "why": "A preference based on the criteria is the judgment you were asked to make."}, {"t": "A bidder paid for your conference travel last month, and you are on the panel.", "p": 0, "why": "A recent benefit can create a sense of obligation while you decide."}]}]}, {"title": "Responding in proportion", "blocks": [{"t": "text", "h": "Four responses", "b": "<p><strong>Disclose:<\/strong> tell the person responsible, in writing and early. <strong>Manage:<\/strong> limit your role, for example by adding an independent reviewer. <strong>Recuse:<\/strong> take no part in the decision. <strong>Remove the interest:<\/strong> return the gift or give up the outside role.<\/p><p>The more the interest could affect the outcome, and the harder that effect would be to detect, the stronger the response should be.<\/p>"}, {"t": "text", "h": "The limit of disclosure", "b": "<p>Disclosure informs others, but it does not by itself make your judgment sound. Experiments by Cain, Loewenstein and Moore (2005) found that disclosure can even have perverse effects, with advisers giving more biased advice once the conflict was declared. Treat disclosure as the start of a response.<\/p>"}, {"t": "check", "q": "You chair a hiring panel and learn that a finalist is a close friend. What is the best response?", "c": [{"t": "Disclose it and withdraw from evaluating any candidate for this post", "fb": "Yes. Comparing candidates is one decision, so stepping back from your friend alone would still leave you shaping the result.", "ok": true}, {"t": "Disclose it and then score your friend strictly", "fb": "Overcorrecting is also a distortion, and others cannot tell which way you leaned.", "ok": false}, {"t": "Score every candidate except your friend", "fb": "Your scores for rivals still affect whether your friend is hired.", "ok": false}, {"t": "Say nothing unless your friend becomes the top choice", "fb": "By then your judgment has already shaped the ranking.", "ok": false}]}, {"t": "check", "q": "A long-standing vendor sends a modest gift basket while your contract is up for renewal. Policy allows small gifts. What is wisest?", "c": [{"t": "Return or decline it, explain politely, and record it", "fb": "Permission sets a floor. The timing gives a small gift more weight, and declining protects both sides.", "ok": true}, {"t": "Keep it, because it is within the allowed value", "fb": "It may be permitted and still invite doubt during a renewal.", "ok": false}, {"t": "Keep it and judge the vendor more harshly to compensate", "fb": "This swaps one distortion for another.", "ok": false}, {"t": "Share it with the team so that no one person benefits", "fb": "Sharing can spread the sense of obligation to the people advising on renewal.", "ok": false}]}]}, {"title": "Case file: the scheduling software contract", "blocks": [{"t": "text", "h": "Your role", "b": "<p>You are asked to review how a selection was run at Harbor Community Services before the contract is signed. Open each exhibit. Not everything in the file is a problem.<\/p>"}, {"t": "accordion", "items": [{"h": "Exhibit A: Evaluation criteria", "b": "<p>Cost 30%, accessibility 25%, data protection 25%, support 20%. Published to bidders before submission.<\/p>"}, {"h": "Exhibit B: Panel scores", "b": "<p>Brightline 84, Orvo 81. Without the support category, Orvo leads. Marcus Hale scored Brightline far higher on support than the other two panelists did.<\/p>"}, {"h": "Exhibit C: Email from Marcus Hale", "b": "<p>Sent to Brightline during the bidding period: \"Happy to give you a sense of what the panel cares most about. Call me.\"<\/p>"}, {"h": "Exhibit D: Staff records", "b": "<p>Priya Nair, a panelist, worked at Orvo six years ago. She declared this in writing before scoring.<\/p>"}, {"h": "Exhibit E: Expense note", "b": "<p>Marcus attended a Brightline \"customer summit\" two months ago. Brightline paid for two nights at a hotel. There is no declaration on file.<\/p>"}]}, {"t": "sort", "piles": ["Serious concern", "Needs a question", "Not a concern"], "items": [{"t": "Criteria were published before bids came in", "p": 2, "why": "This is good practice and limits later reshaping of the standard."}, {"t": "Marcus offered one bidder information about panel priorities", "p": 0, "why": "It gives one bidder an advantage and undermines the competition itself."}, {"t": "Priya worked at a bidder six years ago and declared it", "p": 1, "why": "The tie is old and declared. Confirm there is no continuing interest and that someone assessed it."}, {"t": "Marcus accepted hotel nights from a bidder and did not declare them", "p": 0, "why": "A recent undeclared benefit goes to whether his scores can be relied on."}, {"t": "The winning margin depends on one category where Marcus is an outlier", "p": 0, "why": "His possible conflict is not incidental: it may have decided the result."}]}, {"t": "reflect", "q": "What do you recommend before the contract is signed? Give your reasons and say what would change your mind.", "model": "Do not sign yet. Remove Marcus from the decision and have an independent evaluator rescore, at least the support category and preferably all of it, and check whether the email or a call gave Brightline an advantage that means the competition should be rerun. Ask him for his account before reaching any conclusion about misconduct. Confirm that Priya's declaration was assessed. I would be less concerned about rerunning if it were shown that nothing was shared and the same information had gone to both bidders.", "rubric": ["It separates what the documents show from what they only suggest.", "It deals with the decision (the scores and the competition), not only with the person.", "It gives Marcus a chance to respond before judging him.", "It treats Priya's declared, older tie in proportion.", "It says what evidence would change the recommendation."]}]}, {"title": "A branching case: your own conflict", "blocks": [{"t": "text", "h": "The situation", "b": "<p>Now you are the one with the interest. Judging your own case is harder than judging Marcus.<\/p>"}, {"t": "branch", "start": "a", "nodes": {"a": {"text": "You are on a panel choosing a training provider. You discover that a bidder is run by someone who mentored you and wrote your job reference. What do you do?", "c": [{"t": "Carry on, since no money is involved", "s": "carried on", "to": "b"}, {"t": "Tell the panel chair in writing today", "s": "disclosed", "to": "c"}]}, "b": {"text": "Halfway through scoring, a colleague asks whether you know the bidder. What do you say?", "c": [{"t": "Explain the relationship fully and stop scoring", "s": "disclosed late", "to": "c"}, {"t": "\"Only professionally. It will not affect me.\"", "s": "played it down", "to": "x"}]}, "c": {"text": "The chair says, \"You are the only one who knows this subject. I trust you. Just stay on.\" What do you propose?", "c": [{"t": "Agree, since the chair has approved it", "s": "stayed on", "to": "y"}, {"t": "Offer subject advice on the criteria and hand all scoring to others, with this recorded", "s": "limited the role", "to": "z"}]}, "x": {"text": "The relationship comes out after the award. A losing bidder challenges it, and the decision is reopened.", "good": false, "end": "The interest was not only financial.", "why": "Gratitude and loyalty can pull judgment. Playing the tie down also removed others' chance to weigh it."}, "y": {"text": "Your scores are challenged. You cannot show that the relationship made no difference.", "good": false, "end": "Approval is not the same as management.", "why": "Telling the chair was right. But trust in you does not give other bidders a way to check your judgment."}, "z": {"text": "The panel uses your knowledge of the subject, others score the bids, and the file shows why.", "good": true, "end": "Proportionate and open to examination.", "why": "The organization keeps your expertise while your interest has no route to the ranking. If criteria could be tailored to your mentor, someone independent should review them too, or you should step out entirely."}}}]}, {"title": "Final assessment", "quiz": true, "pass": 80, "questions": [{"type": "mc", "q": "Which statement about conflicts of interest is most accurate?", "c": [{"t": "A person can have one without having done anything wrong", "fb": "The conflict is in the situation. What the person then does is a further question.", "ok": true}, {"t": "It exists only if the person is actually influenced", "fb": "Influence is often impossible to detect, so the definition cannot depend on it.", "ok": false}, {"t": "It requires a financial interest", "fb": "Family, friendship and obligation can also pull judgment.", "ok": false}, {"t": "It ends once the person feels impartial", "fb": "A feeling of impartiality is weak evidence.", "ok": false}]}, {"type": "mc", "q": "A panelist says, \"I declared it, so it is dealt with.\" What is the best reply?", "c": [{"t": "Declaring informs us; we still have to decide what role you should have", "fb": "Disclosure is the beginning of a response.", "ok": true}, {"t": "Agreed, since nothing is now hidden", "fb": "Openness does not remove the pull of the interest.", "ok": false}, {"t": "Declaring it shows you cannot be trusted", "fb": "Declaring is responsible conduct.", "ok": false}, {"t": "It is dealt with if the amount is small", "fb": "Size matters, but so do timing and the decision at stake.", "ok": false}]}, {"type": "mc", "q": "A bidder shares your neighborhood gym but you have never spoken. A colleague asks about it. What fits?", "c": [{"t": "State the facts to the chair briefly and carry on unless told otherwise", "fb": "A short explanation answers a possible appearance without overreacting.", "ok": true}, {"t": "Recuse from all procurement this year", "fb": "This is far out of proportion.", "ok": false}, {"t": "Deny knowing anything about the bidder or gym", "fb": "Misstating facts creates a real problem.", "ok": false}, {"t": "Lower the bidder's score to show independence", "fb": "This treats the bidder unfairly.", "ok": false}]}, {"type": "mc", "q": "Why can removing one conflicted scorer be insufficient?", "c": [{"t": "The person may already have shaped criteria, information or discussion", "fb": "Influence can enter before and around the scoring.", "ok": true}, {"t": "Panels need an odd number of members", "fb": "That is not the ethical issue.", "ok": false}, {"t": "Removal proves the decision was corrupt", "fb": "It proves no such thing.", "ok": false}, {"t": "Conflicts transfer automatically to colleagues", "fb": "Not automatically, though shared gifts or pressure can affect others.", "ok": false}]}, {"type": "mc", "q": "Which justification is strongest for stepping aside?", "c": [{"t": "Others could not reliably tell whether my interest affected the result", "fb": "This gives a reason that others can examine.", "ok": true}, {"t": "I would feel awkward", "fb": "Discomfort may be a signal, but it is not yet a justification.", "ok": false}, {"t": "Someone might gossip", "fb": "The question is what a reasonable observer with the facts could conclude.", "ok": false}, {"t": "The policy probably says so somewhere", "fb": "Check the policy, and be able to say what it protects.", "ok": false}]}]}, {"title": "Design notes", "blocks": [{"t": "text", "h": "Audience and problem", "b": "<p>Staff who take part in selection decisions. Many know the rule against obvious self-dealing and struggle with gray cases, especially their own.<\/p>"}, {"t": "text", "h": "Alignment of objectives, practice and assessment", "b": "<ul><li>Identifying the kind of conflict: the first sorting activity; assessment questions 1 and 3.<\/li><li>Choosing a proportionate response: two knowledge checks and the branching case; assessment questions 2 and 4.<\/li><li>Justifying by public reasons: the case file and written recommendation; assessment question 5.<\/li><\/ul>"}, {"t": "text", "h": "Why a case file", "b": "<p>Real reviews start from mixed evidence. Some exhibits are sound practice, so learners must discriminate and not simply flag everything.<\/p>"}, {"t": "text", "h": "Philosophical grounding", "b": "<p>The course treats impartiality as something owed to others that they need grounds to believe, not only a state of mind. Learners practice this without needing the theory.<\/p>"}, {"t": "text", "h": "Limits", "b": "<p>The written recommendation is self-checked, and the course has not been piloted. Policy thresholds differ between organizations and should be added for a real client.<\/p>"}]}]};
+const $=s=>document.querySelector(s);
+function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e[k]=v;else e.setAttribute(k,v)}e.append(...kids.filter(x=>x!=null));return e}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(D.key)||'[]'))}catch(e){}
+function markDone(i){done.add(i);try{localStorage.setItem(D.key,JSON.stringify([...done]))}catch(e){}toc()}
+let uid=0,cur=-1;
+function toc(){$('#toc').replaceChildren(...D.lessons.map((l,i)=>{const a=el('a',{href:'#lesson-'+(i+1)},l.title);if(done.has(i))a.className='done';if(i===cur)a.setAttribute('aria-current','page');return el('li',{},a)}))}
+const feedback=(ok,head,text)=>el('div',{class:'fb '+(ok?'y':'n')},el('b',{class:ok?'y':'n'},head+' '),text);
+
+function choices(q,name){
+  const list=shuffle(q.c);
+  const inputs=list.map(()=>el('input',{type:'radio',name}));
+  return {list,inputs,nodes:list.map((c,i)=>el('label',{class:'opt'},inputs[i],el('span',{},c.t)))};
+}
+const R={
+ branch:b=>{const box=el('div',{class:'sort','aria-live':'polite'});let path=[];
+   const go=(id,focus)=>{const n=b.nodes[id];const h=el('p',{tabindex:'-1',class:'scene'},n.text);
+     box.replaceChildren(el('div',{class:'kicker'},n.end?'Outcome':'Decision '+(path.length+1)),h);
+     if(n.end){box.append(feedback(n.good,n.end,n.why),el('p',{},el('b',{},'Your path: '),path.join(' → ')),el('button',{type:'button',class:'btn ghost',onclick:()=>{path=[];go(b.start,true)}},'Try a different path'))}
+     else box.append(...shuffle(n.c).map(c=>el('button',{type:'button',class:'choice',onclick:()=>{path.push(c.s);go(c.to,true)}},c.t)));
+     if(focus)h.focus()};
+   go(b.start);return box},
+ reflect:b=>{const id='r'+(uid++);const out=el('div',{'aria-live':'polite'});const t=el('textarea',{id,rows:'6'});
+   return el('div',{class:'sort'},el('label',{for:id},el('b',{},b.q)),t,el('p',{class:'hint'},'Your answer is not saved or sent anywhere.'),
+     el('button',{type:'button',class:'btn',onclick:()=>{if(t.value.trim().length<40){out.replaceChildren(el('p',{},'Write a few sentences first, then compare.'));return}
+       out.replaceChildren(el('h3',{},'One strong answer'),el('p',{},b.model),el('h3',{},'Check your own answer'),...b.rubric.map(x=>el('label',{class:'opt'},el('input',{type:'checkbox'}),el('span',{},x))))}},'Compare with a model answer'),out)},
+ text:b=>el('section',{},b.h?el('h2',{},b.h):null,el('div',{html:b.b})),
+ list:b=>el('ol',{},...b.items.map(x=>el('li',{html:x}))),
+ quote:b=>el('blockquote',{html:b.b}),
+ cards:b=>el('div',{class:'cards'},...b.items.map(c=>{let back=false;const n=el('button',{type:'button',class:'card','aria-pressed':'false','aria-live':'polite'});
+   const draw=()=>{n.replaceChildren(el('span',{class:back?'b':'f'},back?c.b:c.f),el('small',{},back?'Show term':'Show definition'));n.setAttribute('aria-pressed',back)};
+   n.onclick=()=>{back=!back;draw()};draw();return n})),
+ accordion:b=>el('div',{},...b.items.map(x=>el('details',{},el('summary',{},x.h),el('div',{html:x.b})))),
+ tabs:b=>{const id='t'+(uid++);const panels=b.items.map((x,i)=>el('div',{role:'tabpanel',id:id+'p'+i,'aria-labelledby':id+'t'+i,tabindex:'0',html:x.b}));
+   const tabs=b.items.map((x,i)=>el('button',{type:'button',role:'tab',id:id+'t'+i,'aria-controls':id+'p'+i},x.h));
+   const pick=n=>tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===n);t.tabIndex=i===n?0:-1;panels[i].hidden=i!==n});
+   tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+tabs.length)%tabs.length;pick(n);tabs[n].focus()}}});pick(0);
+   return el('div',{},el('div',{role:'tablist'},...tabs),...panels)},
+ steps:b=>el('ol',{class:'steps'},...b.items.map(x=>el('li',{},el('strong',{},x.h),el('div',{html:x.b})))),
+ check:b=>{const {list,inputs,nodes}=choices(b,'c'+(uid++));const out=el('div',{'aria-live':'polite'});
+   const go=el('button',{type:'button',class:'btn',onclick:()=>{const i=inputs.findIndex(x=>x.checked);
+     if(i<0){out.replaceChildren(el('p',{},'Choose an answer first.'));return}
+     out.replaceChildren(feedback(list[i].ok,list[i].ok?'Correct.':'Try again.',list[i].fb.replace(/^(Correct|Not quite)[.!]\s*/,'')))}},'Check answer');
+   inputs.forEach(x=>x.onchange=()=>out.replaceChildren());
+   return el('fieldset',{},el('legend',{},b.q),el('div',{},...nodes),go,out)},
+ sort:b=>{const rows=shuffle(b.items).map(it=>{const id='s'+(uid++);const s=el('select',{id},el('option',{value:''},'Choose a category'),...b.piles.map((p,i)=>el('option',{value:i},p)));
+     const m=el('div',{class:'mark'});s.onchange=()=>m.textContent='';return {it,s,m,row:el('div',{class:'row'},el('label',{for:id},it.t),s,m)}});
+   const sum=el('p',{'aria-live':'polite'});
+   return el('div',{class:'sort'},...rows.map(r=>r.row),el('button',{type:'button',class:'btn',onclick:()=>{let n=0;rows.forEach(r=>{const ok=r.s.value!==''&&+r.s.value===r.it.p;n+=ok;
+     r.m.textContent=ok?'✓ Correct':r.s.value===''?'Not yet sorted':'✗ Reconsider';r.m.style.color=ok?'var(--good)':'var(--bad)';if(r.it.why&&r.s.value!=='')r.m.append(el('div',{class:'why'},r.it.why))});sum.textContent=n+' of '+rows.length+' sorted correctly.'}},'Check my sorting'),sum)}
+};
+
+function quiz(l,i){
+  const box=el('div');
+  function start(){
+    const items=l.questions.map((q,n)=>{
+      const out=el('div');
+      if(q.type==='fill'){const t=el('input',{type:'text','aria-label':'Your answer',autocomplete:'off'});
+        return {node:el('fieldset',{},el('legend',{},(n+1)+'. '+q.q),el('div',{},t),out),answered:()=>t.value.trim()!=='',
+          grade:()=>{const ok=q.accept.some(a=>a.toLowerCase()===t.value.trim().toLowerCase().replace(/\.$/,''));t.disabled=true;out.replaceChildren(feedback(ok,ok?'Correct.':'Incorrect.',(ok?q.yes:q.no).replace(/^(Correct|Incorrect)[.!]\s*/,'')));return ok}}}
+      const {list,inputs,nodes}=choices(q,'q'+(uid++));
+      return {node:el('fieldset',{},el('legend',{},(n+1)+'. '+q.q),el('div',{},...nodes),out),answered:()=>inputs.some(x=>x.checked),
+        grade:()=>{const k=inputs.findIndex(x=>x.checked),ok=list[k].ok;inputs.forEach(x=>x.disabled=true);
+          const right=list.find(c=>c.ok);
+          out.replaceChildren(feedback(ok,ok?'Correct.':'Incorrect.',list[k].fb.replace(/^(Correct|Not quite)[.!]\s*/,'')));
+          if(!ok)out.append(el('p',{},el('b',{},'Best answer: '),right.t));return ok}}});
+    const msg=el('div',{'aria-live':'polite',tabindex:'-1'});
+    const submit=el('button',{type:'button',class:'btn',onclick:()=>{
+      const left=items.filter(x=>!x.answered()).length;
+      if(left){msg.replaceChildren(el('p',{},'Answer every question first. '+left+' remaining.'));return}
+      const n=items.filter(x=>x.grade()).length,pct=Math.round(100*n/items.length),ok=pct>=l.pass;
+      if(ok)markDone(i);submit.remove();
+      msg.replaceChildren(el('p',{class:'score fb '+(ok?'y':'n')},n+' of '+items.length+' correct ('+pct+'%). '+(ok?'You passed.':'You need '+l.pass+'% to pass.')),
+        el('button',{type:'button',class:'btn ghost',onclick:()=>{start();scrollTo(0,0)}},'Retake the assessment'));msg.focus()}},'Submit answers');
+    box.replaceChildren(el('p',{},l.questions.length+' questions. A score of '+l.pass+'% passes, and you can retake it as often as you like.'),...items.map(x=>x.node),submit,msg);
+  }
+  start();return box;
+}
+
+function show(){
+  const m=location.hash.match(/^#lesson-(\d+)$/);cur=m&&D.lessons[m[1]-1]?m[1]-1:-1;
+  const v=$('#view');v.replaceChildren();
+  if(cur<0){
+    v.append(el('div',{class:'kicker'},D.kicker),el('h1',{},D.title),el('div',{html:D.intro}),
+      el('p',{},el('a',{class:'btn',href:'#lesson-1'},done.size?'Return to lesson 1':'Start the course')),
+      el('h2',{},'What is in the course'),el('ol',{},...D.lessons.map((l,i)=>el('li',{},el('a',{href:'#lesson-'+(i+1)},l.title)))),
+      el('footer',{},'Course by Benjamin A. Moss. '+D.note+' Progress is saved only in this browser.'));
+  }else{
+    const l=D.lessons[cur],i=cur;
+    v.append(el('div',{class:'kicker'},'Lesson '+(i+1)+' of '+D.lessons.length),el('h1',{},l.title));
+    if(l.quiz)v.append(quiz(l,i));else l.blocks.forEach(b=>v.append(R[b.t](b)));
+    const pager=el('div',{class:'pager'},el('a',{class:'btn ghost',href:i?'#lesson-'+i:'#home'},i?'← Previous':'← Overview'));
+    if(l.quiz){if(i<D.lessons.length-1)pager.append(el('a',{class:'btn',href:'#lesson-'+(i+2)},'Next →'))}else if(i===D.lessons.length-1)pager.append(el('a',{class:'btn',href:'#home',onclick:()=>markDone(i)},'Finish'));else pager.append(el('a',{class:'btn',href:'#lesson-'+(i+2),onclick:()=>markDone(i)},'Mark complete and continue →'));
+    v.append(pager);
+  }
+  document.title=(cur<0?'':D.lessons[cur].title+' · ')+D.short;
+  $('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');toc();
+}
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+addEventListener('hashchange',()=>{show();scrollTo(0,0);$('#main').focus({preventScroll:true})});
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Should You Trust an AI Answer?</title>
+<meta name="description" content="A short course on deciding when an AI answer is good enough to act on.">
+<style>
+:root{--paper:#f7f4ee;--card:#fff;--ink:#1d2430;--soft:#5b6472;--line:#ddd6c9;--accent:#8a3b12;--tint:#f3e7dc;--good:#1f6b3a;--goodbg:#e6f2e9;--bad:#99261c;--badbg:#fbeae7;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#15181d;--card:#1d2229;--ink:#e9e6df;--soft:#a9b0bb;--line:#343b45;--accent:#f0a377;--tint:#2d231d;--good:#8fd3a5;--goodbg:#1b2d22;--bad:#f2a29a;--badbg:#32201e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans)}
+a{color:var(--accent)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:8px;z-index:9}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+nav{border-right:1px solid var(--line);padding:28px 20px;position:sticky;top:0;height:100vh;overflow:auto}
+nav .brand{font:600 1.05rem/1.35 var(--serif);text-decoration:none;color:var(--ink);display:block;margin-bottom:18px}
+nav ol{list-style:none;margin:0;padding:0;counter-reset:l}
+nav li a{counter-increment:l;display:flex;gap:10px;padding:9px 10px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:.9rem;line-height:1.4}
+nav li a::before{content:counter(l);color:var(--soft);min-width:1em}
+nav li a.done::before{content:"✓";color:var(--good)}
+nav li a[aria-current]{background:var(--tint);font-weight:600}
+#menu{display:none}
+main{padding:48px 6vw 80px}
+.col{max-width:700px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.22;font-weight:600}
+h1{font-size:clamp(1.8rem,4vw,2.5rem);margin:.2em 0 .6em}
+h2{font-size:1.4rem;margin:2.2em 0 .5em}
+.kicker{color:var(--accent);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}td ul{padding-left:18px;margin:0}
+blockquote{margin:2em 0;padding:4px 0 4px 20px;border-left:4px solid var(--accent);font:italic 1.2rem/1.55 var(--serif)}
+button,select,input[type=text]{font:inherit;color:inherit}
+.btn{background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block;font-size:.95rem}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+#main:focus{outline:none}
+:focus-visible:not(#main){outline:3px solid var(--accent);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:1.2em 0}
+.card{min-height:170px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;cursor:pointer;text-align:center;line-height:1.5}
+.card .f{font:600 1.15rem var(--serif)}.card .b{font-size:.92rem}.card small{display:block;color:var(--soft);margin-top:10px;font-size:.75rem}
+.card[aria-pressed=true]{background:var(--tint)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:0 18px}
+summary{cursor:pointer;padding:14px 0;font-weight:600}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.2em}
+[role=tab]{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:.9rem}
+[role=tab][aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+[role=tabpanel]{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 20px;margin-top:10px}
+.steps{list-style:none;padding:0;border-left:2px solid var(--line);margin-left:8px}
+.steps li{padding:0 0 6px 24px;position:relative}
+.steps li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.steps strong{display:block}.steps p{margin:.2em 0 .8em}
+fieldset,.sort{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:1.6em 0;min-width:0}
+legend{float:left;width:100%;font:600 1.1rem/1.45 var(--serif);margin-bottom:12px;padding:0}legend+*{clear:both}
+label.opt{display:flex;gap:12px;border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin:8px 0;cursor:pointer}
+label.opt input{margin-top:6px}
+.fb{border-radius:8px;padding:12px 16px;margin:12px 0}.fb.y{background:var(--goodbg)}.fb.n{background:var(--badbg)}
+.fb b.y{color:var(--good)}.fb b.n{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.row span:first-child{flex:1 1 260px}
+.row select{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px;max-width:100%}
+.mark{width:100%;font-size:.85rem;font-weight:600}
+input[type=text]{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 12px;width:100%}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.score{font:600 1.3rem var(--serif);padding:18px 20px;border-radius:10px}
+footer{color:var(--soft);font-size:.82rem;margin-top:48px}
+@media(max-width:820px){.wrap{display:block}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 18px}
+nav .brand{margin:0 0 10px}#menu{display:inline-block}nav ol{display:none;margin-top:10px}nav.open ol{display:block}main{padding:28px 20px 60px}}
+.choice{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:8px 0;cursor:pointer}.choice:hover{background:var(--tint)}
+.scene{font-size:1.05rem}.why{font-weight:400;color:var(--soft)}textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;margin-top:10px}.hint{font-size:.82rem;color:var(--soft);margin:.3em 0 .8em}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
+<div class="wrap">
+<nav aria-label="Course lessons"><a class="brand" href="#home">When Should You Trust an AI Answer?</a>
+<a href="../../index.html#instructional-design" style="display:block;font-size:.85rem;margin-bottom:14px">← Back to portfolio</a>
+<button id="menu" class="btn ghost" aria-expanded="false">Lessons</button><ol id="toc"></ol></nav>
+<main id="main" tabindex="-1"><div class="col" id="view"></div></main>
+</div>
+<noscript><p style="padding:20px">This course needs JavaScript to run.</p></noscript>
+<script>
+const D={"key": "trust-done", "short": "When Should You Trust an AI Answer?", "title": "When Should You Trust an AI Answer?", "kicker": "Professional development · Self-paced", "note": "Drafted with AI assistance (Claude). The workplace cases and people are invented for teaching.", "intro": "<p>You ask an AI tool a question at work and get a clear, confident answer. Should you use it? This course gives you a way to decide that depends on what is at stake and what you can actually check.<\/p><p>It is for working adults who use AI for writing, research or everyday decisions. No technical background is needed.<\/p><p>By the end you will be able to:<\/p><ul><li>separate how confident an answer sounds from how well it is supported;<\/li><li>choose a check that fits the claim and the stakes;<\/li><li>state your own confidence, and your reasons, to someone who relies on you.<\/li><\/ul>", "lessons": [{"title": "Fluent is not the same as supported", "blocks": [{"t": "text", "h": "The problem", "b": "<p>Most of what any of us knows comes from others: colleagues, references, news, experts. Relying on others is reasonable when we have grounds to think they are in a position to know, and some way of finding out when they are wrong.<\/p><p>An AI tool complicates this. It can produce a polished answer whether or not the answer is right, and the polish gives you no reliable clue which case you are in. It may invent a source, a figure or a quotation in the same tone it uses for well-established facts.<\/p>"}, {"t": "text", "h": "Three questions to ask", "b": "<p><strong>What exactly is claimed?<\/strong> Split the answer into separate claims. A summary can be mostly right and wrong in the one detail you need.<\/p><p><strong>What happens if it is wrong?<\/strong> A clumsy subject line costs little. A wrong deadline, dose or contract term can cost a great deal.<\/p><p><strong>What could show it is wrong?<\/strong> Look for something that does not depend on the answer itself: the original document, an official source, a calculation you can redo, or a person who knows.<\/p>"}, {"t": "cards", "items": [{"f": "Claim", "b": "A single statement that can be true or false. One answer usually contains several."}, {"f": "Independent check", "b": "Evidence that does not come from the answer you are testing. Asking the same tool \"Are you sure?\" is not one."}, {"f": "Calibration", "b": "Matching how confident you are to how strong your evidence is."}, {"f": "Automation bias", "b": "The tendency to accept what a system suggests and stop looking for contrary evidence."}]}, {"t": "check", "q": "An AI tool tells you a filing deadline is the 15th and adds, \"I am certain of this.\" What does the added sentence tell you?", "c": [{"t": "Nothing you can rely on about whether the date is correct", "fb": "Right. The statement of certainty is more output from the same source. Look up the date where it is set.", "ok": true}, {"t": "The date is very likely right, since the tool would hedge otherwise", "fb": "Tools can state errors without hedging. Confident wording is not a measure of accuracy.", "ok": false}, {"t": "The date is probably wrong, since emphatic claims are suspect", "fb": "Emphasis does not make a claim false either. It leaves the question open.", "ok": false}, {"t": "The date is reliable if the tool repeats it when asked again", "fb": "Repetition from one source is not independent support.", "ok": false}]}]}, {"title": "Match the check to the stakes", "blocks": [{"t": "text", "h": "Not everything needs checking", "b": "<p>Checking every word would cancel the point of using the tool. The skill is deciding where your limited attention goes. Two things drive the decision: how costly an error would be, and how much you already have to go on.<\/p>"}, {"t": "sort", "piles": ["Use after a read-through", "Verify before using", "Do not rely on the tool"], "items": [{"t": "Five possible titles for an internal newsletter", "p": 0, "why": "You can judge these yourself and little depends on them."}, {"t": "A statistic you plan to quote to a client", "p": 1, "why": "Find the original source and confirm the figure says what you think it says."}, {"t": "A summary of a contract clause your team will act on", "p": 1, "why": "Read the clause itself. The summary can help you find it."}, {"t": "Whether a named coworker has been complaining about you", "p": 2, "why": "It has no access to what happened. Any answer would be guesswork presented as information."}, {"t": "A friendlier rewording of your own reminder email", "p": 0, "why": "You know what you meant and can see whether the meaning changed."}, {"t": "A spreadsheet formula that will calculate staff pay", "p": 1, "why": "Test it on cases where you already know the correct result."}]}, {"t": "text", "h": "Ways to check, from weaker to stronger", "b": "<p>Asking the tool again, or asking a second AI tool, can expose a disagreement, but agreement proves little. Finding a source that the tool names is better, provided you open it and read the relevant part. Going to the authority that sets the fact, or testing the output against known cases, is stronger still.<\/p>"}, {"t": "check", "q": "An AI answer gives a study with authors, journal and year to support a claim you want to repeat. What should you do?", "c": [{"t": "Locate the study and read whether it supports that claim", "fb": "Yes. A reference can be invented, or real and about something else.", "ok": true}, {"t": "Confirm the journal exists, then cite the study", "fb": "A real journal does not show that the article exists or says this.", "ok": false}, {"t": "Cite it and note that AI helped you find it", "fb": "Disclosure is honest but does not make the claim true.", "ok": false}, {"t": "Drop the claim, because AI references cannot be used", "fb": "Some will be accurate. Checking tells you which.", "ok": false}]}]}, {"title": "A branching case: the Friday report", "blocks": [{"t": "text", "h": "The situation", "b": "<p>You work in operations. It is Friday afternoon. Your manager, Dana, needs a short recommendation by 5:00 on whether to renew a software subscription. An AI tool has summarized the usage report and the contract. Your choices have consequences, so play it through more than once.<\/p>"}, {"t": "branch", "start": "a", "nodes": {"a": {"text": "The summary says only 12 of 40 licenses were used last quarter and the contract can be cancelled with 30 days' notice. It reads cleanly. What do you do?", "c": [{"t": "Send the recommendation to cancel, using these figures", "s": "sent as summarized", "to": "b"}, {"t": "Open the usage report and the contract to check both figures", "s": "checked both", "to": "c"}, {"t": "Ask the tool whether it is sure", "s": "asked the tool", "to": "d"}]}, "b": {"text": "Dana is about to send notice. A colleague mentions that the seasonal team only uses the software from January. What now?", "c": [{"t": "Ask Dana to hold the notice while you check the sources", "s": "asked to hold", "to": "c"}, {"t": "Reply that the summary was clear and the numbers came from the report", "s": "defended the summary", "to": "x"}]}, "d": {"text": "The tool replies that yes, the figures are accurate, and restates them. You have 40 minutes. What now?", "c": [{"t": "Accept the confirmation and send", "s": "accepted confirmation", "to": "x"}, {"t": "Open the report and contract yourself", "s": "checked both", "to": "c"}]}, "c": {"text": "The report shows 12 users in one month, not the quarter; 31 used it across the quarter. The contract requires 60 days' notice. You do not have time to check the rest of the summary. What do you send?", "c": [{"t": "A recommendation to renew, stated as certain", "s": "overstated", "to": "y"}, {"t": "Your recommendation to renew, with what you verified, what you did not, and the date notice is due", "s": "reported with limits", "to": "z"}, {"t": "Nothing until every line has been checked next week", "s": "held everything", "to": "w"}]}, "x": {"text": "The cancellation goes out. In January the seasonal team loses access, and reinstating it costs more than renewing would have.", "good": false, "end": "Confidence without a check.", "why": "The wording of the summary, and its repetition, gave no independent support. Two documents you could open would have shown both errors."}, "y": {"text": "Dana renews. Later a finding you never checked turns out to be wrong, and Dana asks why you sounded sure.", "good": false, "end": "Right direction, wrong confidence.", "why": "Your checks supported the usage and notice figures, not everything. Saying where your evidence stops lets the other person decide how much to lean on it."}, "w": {"text": "The notice date passes while you are still checking, and the choice is made by default.", "good": false, "end": "Checking has a cost too.", "why": "Care means putting effort where an error matters and reporting what remains open. Waiting for certainty can remove the decision."}, "z": {"text": "Dana renews, notes the notice date, and asks someone to verify the pricing section next week.", "good": true, "end": "Calibrated and useful.", "why": "You checked the claims the decision turned on, said what you had not checked, and left Dana able to act and to follow up."}}}, {"t": "reflect", "q": "Write the three or four sentences you would send Dana from the best position in this case.", "model": "I recommend renewing. I checked the usage report: 31 of 40 licenses were used across the quarter, not 12. The contract requires 60 days' notice to cancel. I have not verified the pricing section of the summary, so please treat that part as unconfirmed until someone checks it next week.", "rubric": ["It states a recommendation.", "It names what you checked against the original documents.", "It names what you did not check.", "It tells Dana what to do about the open item or the deadline."]}]}, {"title": "Final assessment", "quiz": true, "pass": 80, "questions": [{"type": "mc", "q": "Which is an independent check on an AI summary of a policy?", "c": [{"t": "Reading the relevant section of the policy", "fb": "The policy is the source of the fact.", "ok": true}, {"t": "Asking the tool to double-check its summary", "fb": "This returns to the same source.", "ok": false}, {"t": "Asking the tool to rate its confidence", "fb": "A self-rating is more output, not evidence.", "ok": false}, {"t": "Rereading the summary for consistency", "fb": "A summary can be consistent and wrong.", "ok": false}]}, {"type": "mc", "q": "Which task most needs verification before use?", "c": [{"t": "A converted medication dose for a care schedule", "fb": "An error could cause serious harm. Verify with an authoritative source or a qualified person.", "ok": true}, {"t": "Ideas for a team lunch", "fb": "Little depends on it and you can judge the ideas.", "ok": false}, {"t": "A shorter draft of your own message", "fb": "You can see whether the meaning changed.", "ok": false}, {"t": "A list of possible agenda headings", "fb": "You can select and correct these yourself.", "ok": false}]}, {"type": "mc", "q": "Two AI tools give the same answer to a factual question. What follows?", "c": [{"t": "It is weak support, because they may share sources of error", "fb": "Agreement between similar systems is not proof.", "ok": true}, {"t": "It is confirmed, since two sources agree", "fb": "Agreement counts for more when sources are independent, and these may not be.", "ok": false}, {"t": "It is wrong, since both are AI tools", "fb": "Being AI output does not make it false.", "ok": false}, {"t": "It no longer matters if it is wrong", "fb": "The stakes are unchanged.", "ok": false}]}, {"type": "mc", "q": "You verified two of five claims in a briefing you must send now. What is the best approach?", "c": [{"t": "Send it and mark which claims are verified and which are not", "fb": "Your reader can weigh each claim.", "ok": true}, {"t": "Send it as verified, since the checked claims were right", "fb": "Two correct claims do not certify the other three.", "ok": false}, {"t": "Delete the label \"draft\" to avoid doubt", "fb": "This raises the apparent confidence without raising the evidence.", "ok": false}, {"t": "Send nothing and explain nothing", "fb": "The reader cannot plan around silence.", "ok": false}]}, {"type": "mc", "q": "Which habit best reduces automation bias?", "c": [{"t": "Before reading the answer, note what you expect and what would surprise you", "fb": "You then have something to compare the answer against.", "ok": true}, {"t": "Use one trusted tool for everything", "fb": "Familiarity can make you look less closely.", "ok": false}, {"t": "Prefer longer and more detailed answers", "fb": "Detail can make errors more convincing.", "ok": false}, {"t": "Accept answers that match what you hoped", "fb": "This adds wishful thinking to the problem.", "ok": false}]}]}, {"title": "Design notes", "blocks": [{"t": "text", "h": "Audience and problem", "b": "<p>Working adults who already use AI tools and need to decide when an answer is good enough to act on. The gap is one of judgment under time pressure, so the course asks learners to decide, not to memorize terms.<\/p>"}, {"t": "text", "h": "Alignment of objectives, practice and assessment", "b": "<ul><li>Separating confidence from support: the first lesson and its knowledge check; assessment questions 1 and 3.<\/li><li>Choosing a proportionate check: the sorting activity; assessment questions 2 and 5.<\/li><li>Reporting confidence and reasons: the branching case and written response; assessment question 4.<\/li><\/ul>"}, {"t": "text", "h": "Why a branching case", "b": "<p>Trusting or checking is a sequence of choices with costs on both sides. Branching lets a learner see that too little checking and too much can both fail.<\/p>"}, {"t": "text", "h": "Limits", "b": "<p>The written response is self-checked, so the course does not certify that skill. It has not been piloted with learners. A next step would be to test it with a few of them and revise the choices they find obvious.<\/p>"}]}]};
+const $=s=>document.querySelector(s);
+function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e[k]=v;else e.setAttribute(k,v)}e.append(...kids.filter(x=>x!=null));return e}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(D.key)||'[]'))}catch(e){}
+function markDone(i){done.add(i);try{localStorage.setItem(D.key,JSON.stringify([...done]))}catch(e){}toc()}
+let uid=0,cur=-1;
+function toc(){$('#toc').replaceChildren(...D.lessons.map((l,i)=>{const a=el('a',{href:'#lesson-'+(i+1)},l.title);if(done.has(i))a.className='done';if(i===cur)a.setAttribute('aria-current','page');return el('li',{},a)}))}
+const feedback=(ok,head,text)=>el('div',{class:'fb '+(ok?'y':'n')},el('b',{class:ok?'y':'n'},head+' '),text);
+
+function choices(q,name){
+  const list=shuffle(q.c);
+  const inputs=list.map(()=>el('input',{type:'radio',name}));
+  return {list,inputs,nodes:list.map((c,i)=>el('label',{class:'opt'},inputs[i],el('span',{},c.t)))};
+}
+const R={
+ branch:b=>{const box=el('div',{class:'sort','aria-live':'polite'});let path=[];
+   const go=(id,focus)=>{const n=b.nodes[id];const h=el('p',{tabindex:'-1',class:'scene'},n.text);
+     box.replaceChildren(el('div',{class:'kicker'},n.end?'Outcome':'Decision '+(path.length+1)),h);
+     if(n.end){box.append(feedback(n.good,n.end,n.why),el('p',{},el('b',{},'Your path: '),path.join(' → ')),el('button',{type:'button',class:'btn ghost',onclick:()=>{path=[];go(b.start,true)}},'Try a different path'))}
+     else box.append(...shuffle(n.c).map(c=>el('button',{type:'button',class:'choice',onclick:()=>{path.push(c.s);go(c.to,true)}},c.t)));
+     if(focus)h.focus()};
+   go(b.start);return box},
+ reflect:b=>{const id='r'+(uid++);const out=el('div',{'aria-live':'polite'});const t=el('textarea',{id,rows:'6'});
+   return el('div',{class:'sort'},el('label',{for:id},el('b',{},b.q)),t,el('p',{class:'hint'},'Your answer is not saved or sent anywhere.'),
+     el('button',{type:'button',class:'btn',onclick:()=>{if(t.value.trim().length<40){out.replaceChildren(el('p',{},'Write a few sentences first, then compare.'));return}
+       out.replaceChildren(el('h3',{},'One strong answer'),el('p',{},b.model),el('h3',{},'Check your own answer'),...b.rubric.map(x=>el('label',{class:'opt'},el('input',{type:'checkbox'}),el('span',{},x))))}},'Compare with a model answer'),out)},
+ text:b=>el('section',{},b.h?el('h2',{},b.h):null,el('div',{html:b.b})),
+ list:b=>el('ol',{},...b.items.map(x=>el('li',{html:x}))),
+ quote:b=>el('blockquote',{html:b.b}),
+ cards:b=>el('div',{class:'cards'},...b.items.map(c=>{let back=false;const n=el('button',{type:'button',class:'card','aria-pressed':'false','aria-live':'polite'});
+   const draw=()=>{n.replaceChildren(el('span',{class:back?'b':'f'},back?c.b:c.f),el('small',{},back?'Show term':'Show definition'));n.setAttribute('aria-pressed',back)};
+   n.onclick=()=>{back=!back;draw()};draw();return n})),
+ accordion:b=>el('div',{},...b.items.map(x=>el('details',{},el('summary',{},x.h),el('div',{html:x.b})))),
+ tabs:b=>{const id='t'+(uid++);const panels=b.items.map((x,i)=>el('div',{role:'tabpanel',id:id+'p'+i,'aria-labelledby':id+'t'+i,tabindex:'0',html:x.b}));
+   const tabs=b.items.map((x,i)=>el('button',{type:'button',role:'tab',id:id+'t'+i,'aria-controls':id+'p'+i},x.h));
+   const pick=n=>tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===n);t.tabIndex=i===n?0:-1;panels[i].hidden=i!==n});
+   tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+tabs.length)%tabs.length;pick(n);tabs[n].focus()}}});pick(0);
+   return el('div',{},el('div',{role:'tablist'},...tabs),...panels)},
+ steps:b=>el('ol',{class:'steps'},...b.items.map(x=>el('li',{},el('strong',{},x.h),el('div',{html:x.b})))),
+ check:b=>{const {list,inputs,nodes}=choices(b,'c'+(uid++));const out=el('div',{'aria-live':'polite'});
+   const go=el('button',{type:'button',class:'btn',onclick:()=>{const i=inputs.findIndex(x=>x.checked);
+     if(i<0){out.replaceChildren(el('p',{},'Choose an answer first.'));return}
+     out.replaceChildren(feedback(list[i].ok,list[i].ok?'Correct.':'Try again.',list[i].fb.replace(/^(Correct|Not quite)[.!]\s*/,'')))}},'Check answer');
+   inputs.forEach(x=>x.onchange=()=>out.replaceChildren());
+   return el('fieldset',{},el('legend',{},b.q),el('div',{},...nodes),go,out)},
+ sort:b=>{const rows=shuffle(b.items).map(it=>{const id='s'+(uid++);const s=el('select',{id},el('option',{value:''},'Choose a category'),...b.piles.map((p,i)=>el('option',{value:i},p)));
+     const m=el('div',{class:'mark'});s.onchange=()=>m.textContent='';return {it,s,m,row:el('div',{class:'row'},el('label',{for:id},it.t),s,m)}});
+   const sum=el('p',{'aria-live':'polite'});
+   return el('div',{class:'sort'},...rows.map(r=>r.row),el('button',{type:'button',class:'btn',onclick:()=>{let n=0;rows.forEach(r=>{const ok=r.s.value!==''&&+r.s.value===r.it.p;n+=ok;
+     r.m.textContent=ok?'✓ Correct':r.s.value===''?'Not yet sorted':'✗ Reconsider';r.m.style.color=ok?'var(--good)':'var(--bad)';if(r.it.why&&r.s.value!=='')r.m.append(el('div',{class:'why'},r.it.why))});sum.textContent=n+' of '+rows.length+' sorted correctly.'}},'Check my sorting'),sum)}
+};
+
+function quiz(l,i){
+  const box=el('div');
+  function start(){
+    const items=l.questions.map((q,n)=>{
+      const out=el('div');
+      if(q.type==='fill'){const t=el('input',{type:'text','aria-label':'Your answer',autocomplete:'off'});
+        return {node:el('fieldset',{},el('legend',{},(n+1)+'. '+q.q),el('div',{},t),out),answered:()=>t.value.trim()!=='',
+          grade:()=>{const ok=q.accept.some(a=>a.toLowerCase()===t.value.trim().toLowerCase().replace(/\.$/,''));t.disabled=true;out.replaceChildren(feedback(ok,ok?'Correct.':'Incorrect.',(ok?q.yes:q.no).replace(/^(Correct|Incorrect)[.!]\s*/,'')));return ok}}}
+      const {list,inputs,nodes}=choices(q,'q'+(uid++));
+      return {node:el('fieldset',{},el('legend',{},(n+1)+'. '+q.q),el('div',{},...nodes),out),answered:()=>inputs.some(x=>x.checked),
+        grade:()=>{const k=inputs.findIndex(x=>x.checked),ok=list[k].ok;inputs.forEach(x=>x.disabled=true);
+          const right=list.find(c=>c.ok);
+          out.replaceChildren(feedback(ok,ok?'Correct.':'Incorrect.',list[k].fb.replace(/^(Correct|Not quite)[.!]\s*/,'')));
+          if(!ok)out.append(el('p',{},el('b',{},'Best answer: '),right.t));return ok}}});
+    const msg=el('div',{'aria-live':'polite',tabindex:'-1'});
+    const submit=el('button',{type:'button',class:'btn',onclick:()=>{
+      const left=items.filter(x=>!x.answered()).length;
+      if(left){msg.replaceChildren(el('p',{},'Answer every question first. '+left+' remaining.'));return}
+      const n=items.filter(x=>x.grade()).length,pct=Math.round(100*n/items.length),ok=pct>=l.pass;
+      if(ok)markDone(i);submit.remove();
+      msg.replaceChildren(el('p',{class:'score fb '+(ok?'y':'n')},n+' of '+items.length+' correct ('+pct+'%). '+(ok?'You passed.':'You need '+l.pass+'% to pass.')),
+        el('button',{type:'button',class:'btn ghost',onclick:()=>{start();scrollTo(0,0)}},'Retake the assessment'));msg.focus()}},'Submit answers');
+    box.replaceChildren(el('p',{},l.questions.length+' questions. A score of '+l.pass+'% passes, and you can retake it as often as you like.'),...items.map(x=>x.node),submit,msg);
+  }
+  start();return box;
+}
+
+function show(){
+  const m=location.hash.match(/^#lesson-(\d+)$/);cur=m&&D.lessons[m[1]-1]?m[1]-1:-1;
+  const v=$('#view');v.replaceChildren();
+  if(cur<0){
+    v.append(el('div',{class:'kicker'},D.kicker),el('h1',{},D.title),el('div',{html:D.intro}),
+      el('p',{},el('a',{class:'btn',href:'#lesson-1'},done.size?'Return to lesson 1':'Start the course')),
+      el('h2',{},'What is in the course'),el('ol',{},...D.lessons.map((l,i)=>el('li',{},el('a',{href:'#lesson-'+(i+1)},l.title)))),
+      el('footer',{},'Course by Benjamin A. Moss. '+D.note+' Progress is saved only in this browser.'));
+  }else{
+    const l=D.lessons[cur],i=cur;
+    v.append(el('div',{class:'kicker'},'Lesson '+(i+1)+' of '+D.lessons.length),el('h1',{},l.title));
+    if(l.quiz)v.append(quiz(l,i));else l.blocks.forEach(b=>v.append(R[b.t](b)));
+    const pager=el('div',{class:'pager'},el('a',{class:'btn ghost',href:i?'#lesson-'+i:'#home'},i?'← Previous':'← Overview'));
+    if(l.quiz){if(i<D.lessons.length-1)pager.append(el('a',{class:'btn',href:'#lesson-'+(i+2)},'Next →'))}else if(i===D.lessons.length-1)pager.append(el('a',{class:'btn',href:'#home',onclick:()=>markDone(i)},'Finish'));else pager.append(el('a',{class:'btn',href:'#lesson-'+(i+2),onclick:()=>markDone(i)},'Mark complete and continue →'));
+    v.append(pager);
+  }
+  document.title=(cur<0?'':D.lessons[cur].title+' · ')+D.short;
+  $('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');toc();
+}
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+addEventListener('hashchange',()=>{show();scrollTo(0,0);$('#main').focus({preventScroll:true})});
+show();
+</script>
+</body>
+</html>
