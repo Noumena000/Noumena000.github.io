@@ -42,6 +42,10 @@
  #selected-work {display:grid;grid-template-columns:1fr 1fr;font-size:.9rem}
  #top .portfolio-hero h1 {font-size:clamp(2.3rem,10vw,3.5rem)}
 }
+#top #current-work .flagship-card {display:flex;flex-direction:column}
+#top #current-work .logos-preview {min-height:255px;border-bottom:1px solid var(--line)}
+#top #current-work .logos-preview-body :is(h3,.project-preview-title) {display:block;font:500 clamp(1.25rem,2vw,1.5rem)/1.25 Georgia,serif;letter-spacing:-.035em;margin:0 0 1rem}
+#top #current-work .flagship-card>div:last-child {flex:1}
 </style>
 </head>
 <body class="portfolio-v2">
@@ -107,10 +111,10 @@
 </article>
 
 <article class="flagship-card socratic-card">
-<img loading="lazy" decoding="async" alt="Socratic Assessment Platform visual summary" src="assets/projects/socratic-assessment-platform/hero-marketing.png"/>
+<div class="platform-preview logos-preview"><div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div><div class="logos-preview-body"><p>SOCRATIC ASSESSMENT / INSTITUTIONAL DEMO</p><strong class="project-preview-title">Assess understanding through dialogue</strong><div class="logos-pathway"><span>Socratic questioning</span><span>Reasoning evidence</span><span>Faculty review</span><span>Human oversight</span></div></div></div>
 <div><span class="status">Institutional Educational AI</span><h3>Socratic Assessment</h3><p>An institution-facing demonstration connecting structured course context, Socratic assessment, reasoning evidence, faculty review, and responsible AI governance while keeping educational authority with faculty.</p><a class="card-link-text" href="https://noumena000.github.io/Socratic-Institutional-Pilot/" rel="noopener noreferrer" target="_blank">Try the institutional demo</a> <a class="card-link-text" href="projects/socratic-assessment-platform.html">Project summary</a></div>
 </article>
-<article class="flagship-card"><img loading="lazy" decoding="async" alt="Logos Learning Academy home interface" src="assets/projects/logos-learning-academy/home.png"/><div><span class="status">Learning Platform</span><h3>Logos Learning Academy</h3><p>A learning environment centered on critical thinking, philosophy, reading, writing, inquiry, and reflective intellectual development.</p><a class="card-link-text" href="projects/logos-learning-academy.html">View project summary</a></div></article>
+<article class="flagship-card"><div class="platform-preview logos-preview"><div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div><div class="logos-preview-body"><p>LOGOS LEARNING ACADEMY</p><strong class="project-preview-title">Practice inquiry across disciplines</strong><div class="logos-pathway"><span>Philosophy</span><span>Critical thinking</span><span>Reading and writing</span><span>Scientific inquiry</span></div></div></div><div><span class="status">Learning Platform</span><h3>Logos Learning Academy</h3><p>A learning environment centered on critical thinking, philosophy, reading, writing, inquiry, and reflective intellectual development.</p><a class="card-link-text" href="projects/logos-learning-academy.html">View project summary</a></div></article>
 </div>
 </section>
 <section class="section reveal oip-feature" id="open-institute" aria-labelledby="oip-title">
